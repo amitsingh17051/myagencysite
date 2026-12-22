@@ -1,0 +1,15 @@
+node_modules
+.next
+.git
+.gitignore
+uploads
+backups
+*.log
+.env
+.env.*
+!.env.example
+README.md
+DEPLOY.md
+index.html
+styles.css
+script.js

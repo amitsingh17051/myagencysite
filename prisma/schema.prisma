@@ -1,0 +1,253 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "linux-musl-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  ADMIN
+}
+
+enum ProjectCategory {
+  WEB
+  MOBILE
+  FULLSTACK
+  DEVOPS
+}
+
+enum ProjectStatus {
+  DRAFT
+  PUBLISHED
+}
+
+enum ScopeType {
+  AGENCY
+  CAFE
+}
+
+enum InquiryType {
+  AGENCY
+  CAFE
+  GENERAL
+}
+
+enum InquiryStatus {
+  NEW
+  READ
+  REPLIED
+  ARCHIVED
+}
+
+enum CafeStatusOverride {
+  AUTO
+  OPEN
+  CLOSED
+}
+
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  name         String
+  passwordHash String
+  role         UserRole  @default(ADMIN)
+  lastLoginAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  sessions     Session[]
+
+  @@map("users")
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  userId    String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("sessions")
+}
+
+model SiteSettings {
+  id                 Int                @id @default(1)
+  agencyName         String             @default("Northstar Studio")
+  cafeName           String             @default("Northstar Cyber Hub")
+  tagline            String             @default("Web & Mobile Engineering · Security · SEO · Production")
+  heroBadge          String             @default("Accepting Q1/Q2 2027 client builds")
+  heroHeadline       String             @default("Web & mobile systems built to launch, rank, and stay secure.")
+  heroSubcopy        String             @default("From architecture and code to AWS deployment, security hardening, and technical SEO — we ship production software end to end. Plus, our neighborhood cyber cafe keeps the community connected.")
+  aboutSummary       String             @default("We pair product-grade engineering with disciplined operations: clean codebases, automated Docker deployments, strict security headers, and search-ready performance from day one.")
+  email              String             @default("hello@northstarstudio.example")
+  phone              String             @default("+91 98765 43210")
+  whatsapp           String             @default("919876543210")
+  address            String             @default("Main Market Road, Near City Square, India")
+  city               String             @default("New Delhi")
+  mapUrl             String             @default("https://maps.google.com/?q=New+Delhi")
+  currencySymbol     String             @default("₹")
+  cafeTagline        String             @default("High-speed fiber internet, gaming-ready PCs, printing & online services, and light refreshments.")
+  cafeHoursOpen      String             @default("09:00")
+  cafeHoursClose     String             @default("22:00")
+  cafeHoursLabel     String             @default("Mon – Sun · 9:00 AM – 10:00 PM")
+  cafeStatusOverride CafeStatusOverride @default(AUTO)
+  cafeSpecs          String[]           @default(["300 Mbps Fiber", "144Hz Gaming Rigs", "Color Laser Printing", "Online Forms & Scanning", "AC Lounge & Cold Drinks", "UPI / Cash Accepted"])
+  githubUrl          String             @default("https://github.com/amitsingh17051/myagencysite")
+  linkedinUrl        String             @default("")
+  instagramUrl       String             @default("")
+  twitterUrl         String             @default("")
+  seoTitle           String             @default("Northstar Studio — Web & Mobile Development Agency & Cyber Cafe")
+  seoDescription     String             @default("End-to-end web and mobile app development from build to AWS production, security hardening, and SEO. Also visit our local cyber cafe for high-speed browsing, gaming, printing, and snacks.")
+  seoKeywords        String             @default("web development agency, mobile app development, AWS deployment, Docker, website security, technical SEO, cyber cafe")
+  ogImageUrl         String             @default("")
+  updatedAt          DateTime           @updatedAt
+
+  @@map("site_settings")
+}
+
+model Project {
+  id             String          @id @default(cuid())
+  title          String
+  slug           String          @unique
+  category       ProjectCategory @default(WEB)
+  clientName     String          @default("")
+  summary        String
+  challenge      String          @default("")
+  solution       String          @default("")
+  results        String          @default("")
+  techStack      String[]        @default([])
+  coverImage     String          @default("")
+  galleryImages  String[]        @default([])
+  liveUrl        String          @default("")
+  repoUrl        String          @default("")
+  year           String          @default("2026")
+  featured       Boolean         @default(false)
+  status         ProjectStatus   @default(PUBLISHED)
+  sortOrder      Int             @default(0)
+  seoTitle       String          @default("")
+  seoDescription String          @default("")
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  testimonials   Testimonial[]
+
+  @@index([status, featured, sortOrder])
+  @@map("projects")
+}
+
+model Service {
+  id         String    @id @default(cuid())
+  title      String
+  slug       String    @unique
+  scope      ScopeType @default(AGENCY)
+  shortDesc  String
+  fullDesc   String    @default("")
+  highlights String[]  @default([])
+  icon       String    @default("Code2")
+  sortOrder  Int       @default(0)
+  isActive   Boolean   @default(true)
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  @@index([scope, isActive, sortOrder])
+  @@map("services")
+}
+
+model MenuCategory {
+  id          String     @id @default(cuid())
+  name        String
+  slug        String     @unique
+  description String     @default("")
+  sortOrder   Int        @default(0)
+  isActive    Boolean    @default(true)
+  items       MenuItem[]
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  @@index([isActive, sortOrder])
+  @@map("menu_categories")
+}
+
+model MenuItem {
+  id          String       @id @default(cuid())
+  categoryId  String
+  name        String
+  description String       @default("")
+  price       Int
+  unit        String       @default("")
+  badge       String       @default("")
+  isAvailable Boolean      @default(true)
+  sortOrder   Int          @default(0)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  category    MenuCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@index([categoryId, isAvailable, sortOrder])
+  @@map("menu_items")
+}
+
+model Testimonial {
+  id         String   @id @default(cuid())
+  clientName String
+  role       String   @default("")
+  company    String   @default("")
+  quote      String
+  projectId  String?
+  isFeatured Boolean  @default(true)
+  sortOrder  Int      @default(0)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  project    Project? @relation(fields: [projectId], references: [id], onDelete: SetNull)
+
+  @@index([isFeatured, sortOrder])
+  @@map("testimonials")
+}
+
+model Faq {
+  id        String    @id @default(cuid())
+  question  String
+  answer    String
+  scope     ScopeType @default(AGENCY)
+  sortOrder Int       @default(0)
+  isActive  Boolean   @default(true)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@index([scope, isActive, sortOrder])
+  @@map("faqs")
+}
+
+model Inquiry {
+  id              String        @id @default(cuid())
+  type            InquiryType   @default(AGENCY)
+  name            String
+  email           String
+  phone           String        @default("")
+  serviceInterest String        @default("")
+  budgetRange     String        @default("")
+  message         String
+  status          InquiryStatus @default(NEW)
+  notes           String        @default("")
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  @@index([status, createdAt])
+  @@map("inquiries")
+}
+
+model Media {
+  id         String   @id @default(cuid())
+  filename   String
+  storageKey String   @unique
+  url        String
+  altText    String   @default("")
+  mimeType   String
+  sizeBytes  Int
+  createdAt  DateTime @default(now())
+
+  @@map("media")
+}

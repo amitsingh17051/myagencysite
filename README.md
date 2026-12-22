@@ -1,39 +1,56 @@
-# My Agency Site (Demo — Coming Soon)
+# Northstar Studio & Cyber Hub
 
-A simple, responsive static "Coming Soon" landing page for a creative digital agency.
+Full-stack website built with **Next.js (App Router, TypeScript)**, **Tailwind CSS**, **PostgreSQL 16**, **Prisma**, and **Docker** — tailored for an **80% Web & Mobile Development Agency** (development → AWS production, security, SEO) and **20% Cyber Cafe** (menu, hourly PC rates, printing, refreshments), with a full **Admin Backend (`/admin`)**.
 
-## Files
+> Deployment guide for **AWS Lightsail $12/mo (2 GB RAM) + Certbot SSL**: see [DEPLOY.md](DEPLOY.md).
 
-- `index.html` — Page structure and content
-- `styles.css` — Responsive styling and dark editorial theme
-- `script.js` — Footer year and client-side demo email signup validation
+## Key Features
 
-## Preview Locally
+### Public Website
+- **`/`** — Agency-first landing page (80%) + compact Cyber Cafe spotlight (20%) with live Open/Closed status, preview rates, FAQs, testimonials, and lead form
+- **`/work` & `/work/[slug]`** — Filterable portfolio & SEO-friendly case study detail pages
+- **`/services`** — Web apps, mobile apps, Docker/AWS deployment, security hardening, and technical SEO
+- **`/cyber-cafe`** — Full editable menu & pricing (browsing/gaming PCs, printing/forms, snacks/drinks), specs, timings, map link, and FAQs
+- **`/contact`** — Project / cafe inquiry form with Zod validation, rate limiting, and honeypot spam protection
+- **SEO built in** — Dynamic `metadata`, `/sitemap.xml`, `/robots.txt`, and JSON-LD schemas (`ProfessionalService`, `LocalBusiness`, `FAQPage`, `BreadcrumbList`)
 
-Open `index.html` directly in your browser, or run a local server:
+### Admin Dashboard (`/admin`)
+- Protected session authentication (bcrypt hashing + hashed DB sessions + `HttpOnly` cookies)
+- **Projects Manager** (CRUD, featured toggle, draft/published, image upload, per-project SEO)
+- **Cyber Cafe Menu & Rates Manager** (categories, items, pricing, badges, availability)
+- **Services, FAQs & Testimonials Managers**
+- **Site Settings & Contact Details** (brand names, hero text, phone, WhatsApp, address, cafe hours, global SEO defaults)
+- **Inquiries Inbox** (view/filter leads, update status, delete)
 
-```bash
-python3 -m http.server 8000
-```
-
-Then visit `http://localhost:8000`.
-
-## Customize
-
-1. Replace **Northstar Studio** and `hello@northstarstudio.example` in `index.html`.
-2. Update the three service cards in `index.html`.
-3. Wire `#notify-form` in `script.js` to your email provider (e.g., Formspree, Mailchimp, or your own backend).
-
-## Git Remote
-
-Configured remote:
+## Run Locally with Docker
 
 ```bash
-git@github.com:amitsingh17051/myagencysite.git
+cp .env.example .env
+# For local plain http://localhost testing, set COOKIE_SECURE=false and APP_PORT=3001
+docker compose up -d --build
 ```
 
-Push after setting up your SSH key on GitHub:
+Then visit:
+- Site: `http://localhost:3001` (or `http://localhost:3000` with default `APP_PORT`)
+- Admin: `http://localhost:3001/admin`
+- Default seed credentials come from `ADMIN_SEED_EMAIL` and `ADMIN_SEED_PASSWORD` in `.env`
+
+## Local Development (Without Rebuilding App Container)
 
 ```bash
-git push -u origin main
+docker compose -f docker-compose.dev.yml up -d
+# Ensure DATABASE_URL in .env points to localhost:5433
+npm install
+npx prisma db push
+npm run db:seed
+npm run dev
 ```
+
+## Security Highlights
+- Strict response headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `HSTS` in production, `X-Robots-Tag: noindex` on `/admin` and `/api`)
+- Image upload magic-byte verification (allows only real JPEG, PNG, WebP, GIF, AVIF; blocks SVG/HTML XSS)
+- Rate limiting on login and contact form endpoints + honeypot field
+- Internal Docker network for PostgreSQL (never exposed publicly) & non-root production container user
+
+## Previous Coming-Soon Page
+The original static Coming Soon site is preserved in Git tag `coming-soon-backup`.
