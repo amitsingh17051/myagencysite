@@ -1,4 +1,4 @@
-﻿import {randomBytes, timingSafeEqual} from "node:crypto";
+import {randomBytes, timingSafeEqual} from "node:crypto";
 
 import sharp from "sharp";
 import {prisma} from "@/lib/db";
@@ -67,7 +67,7 @@ async function create(req:Request){
     const order=await cashfree("",{order_id:id,order_amount:amount,order_currency:"INR",
       customer_details:{customer_id:id,customer_phone:phone},
       order_meta:{return_url:site+"/print?order="+id,payment_methods:"upi"},
-      order_expiry_time:new Date(Date.now()+15*60000).toISOString()});
+      order_expiry_time:new Date(Date.now()+30*60000).toISOString()});
     if(order.order_id!==id || !order.payment_session_id) throw Error("Order unavailable");
     return json({id,session:order.payment_session_id,mode:live?"production":"sandbox",amount});
   }catch{
