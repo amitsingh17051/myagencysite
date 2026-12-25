@@ -368,7 +368,7 @@ async function main() {
       description: "Fast laser printing, scanning, lamination, and government/exam form help.",
       sortOrder: 2,
       items: [
-        { name: "B&W Laser Print", description: "Crisp A4 single-side print", price: 3, unit: "per page", badge: "", sortOrder: 1 },
+        { name: "B&W Laser Print", description: "Crisp A4 single-side print", price: 10, unit: "per page", badge: "", sortOrder: 1 },
         { name: "Color Laser Print", description: "Vibrant A4 presentation & project prints", price: 15, unit: "per page", badge: "", sortOrder: 2 },
         { name: "Document Scanning", description: "High-res PDF scan sent to email or WhatsApp", price: 10, unit: "per page", badge: "", sortOrder: 3 },
         { name: "A4 Lamination", description: "Protective matte or glossy pouch lamination", price: 30, unit: "per sheet", badge: "", sortOrder: 4 },

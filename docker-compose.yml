@@ -54,6 +54,10 @@ services:
       ADMIN_SEED_NAME: ${ADMIN_SEED_NAME:-Admin}
       ADMIN_SEED_PASSWORD: ${ADMIN_SEED_PASSWORD:-ChangeMeNow#2026!}
       RUN_SEED_IF_EMPTY: ${RUN_SEED_IF_EMPTY:-true}
+      CASHFREE_APP_ID: "${CASHFREE_APP_ID:-}"
+      CASHFREE_SECRET_KEY: "${CASHFREE_SECRET_KEY:-}"
+      CASHFREE_MODE: "${CASHFREE_MODE:-}"
+      PRINT_AGENT_TOKEN: "${PRINT_AGENT_TOKEN:-}"
       UPLOADS_DIR: /app/uploads
       MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-5}
     # Bound to localhost only so Certbot/Nginx/Apache handles public HTTPS cleanly

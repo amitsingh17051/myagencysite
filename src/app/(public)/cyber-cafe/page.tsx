@@ -37,6 +37,7 @@ export default async function CyberCafePage() {
 
       <div className="overflow-hidden rounded-3xl border border-emerald-400/20 bg-gradient-to-br from-emerald-950/35 via-[#0e1312] to-[#0c0d10] p-7 sm:p-11">
         <div className="flex flex-wrap items-center gap-3">
+          <Link href="/print" className="rounded-full bg-emerald-300 px-4 py-2 text-sm font-semibold text-black">Scan &amp; Print &rarr;</Link>
           <CafeStatusBadge isOpen={status.isOpen} label={status.label} />
           <span className="inline-flex items-center gap-1.5 text-xs text-zinc-300">
             <Clock className="h-3.5 w-3.5 text-emerald-400" />

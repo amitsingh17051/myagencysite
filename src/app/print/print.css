@@ -1,0 +1,24 @@
+﻿.sp{max-width:520px;margin:auto;padding:22px 18px 52px;color:#f4f4f5;font:15px/1.5 var(--font-inter),sans-serif}
+.sp header,.sp .row,.sp .pay{display:flex;align-items:center;gap:12px}
+.sp header{font-weight:700;padding-bottom:22px;border-bottom:1px solid #ffffff18}
+.sp header svg,.sp a,.sp b,.sp section>svg{color:#62e6bd}
+.sp header small{margin-left:auto}
+.sp h1{font-size:clamp(34px,9vw,46px);font-weight:700;letter-spacing:-.055em;margin-top:20px}
+.sp p,.sp small{color:#abaeb9}
+.sp small{display:block;font-size:12px;font-weight:400}
+.sp section,.sp .pick{background:#15161b;border:1px solid #ffffff16;border-radius:22px;padding:18px;margin:18px 0}
+.sp .pick{display:grid;justify-items:center;gap:4px;text-align:center;cursor:pointer;border:1px dashed #5acaad99;background:#10302a66;color:#9cf7d6;overflow-wrap:anywhere;position:relative}
+.sp .pick input{position:absolute;inset:0;opacity:0;height:100%;cursor:pointer;margin:0}
+.sp .pick:focus-within{outline:2px solid #62e6bd}
+.sp .row{justify-content:space-between;margin-bottom:16px}
+.sp .row label,.sp .row strong,.sp button[aria-pressed]{flex:1}
+.sp img{width:76px;aspect-ratio:210/297;object-fit:contain;background:white;border-radius:5px}
+.sp input,.sp button{background:#212329;border:1px solid #ffffff16;border-radius:12px;padding:12px;font:inherit}
+.sp input{width:100%;margin:6px 0}
+.sp button{cursor:pointer;font-size:14px;font-weight:600}
+.sp button[aria-pressed=true]{border-color:#62e6bd;background:#16332d;color:#93f8d5}
+.sp b{font-size:26px}
+.sp .pay{justify-content:center;background:#67edbf;color:#06221b;width:100%;font-size:17px;padding:16px}
+.sp button:disabled{opacity:.48;cursor:default}
+.sp [role=status]{color:#fad19b;text-align:center;margin:12px auto}
+.sp section a{display:inline-block;margin-top:25px}

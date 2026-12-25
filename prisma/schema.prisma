@@ -251,3 +251,22 @@ model Media {
 
   @@map("media")
 }
+
+model PrintJob {
+  id String @id
+  created DateTime @default(now())
+  updated DateTime @updatedAt
+  status String @default("waiting")
+  colour Boolean
+  copies Int
+  pages Int
+  amount Int
+  document Bytes?
+  checked DateTime @default(now())
+  @@index([status, checked])
+}
+
+model PrintStation {
+  id String @id
+  seen DateTime
+}
