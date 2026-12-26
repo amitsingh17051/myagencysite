@@ -1,0 +1,62 @@
+name: Agency release
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: agency-production
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build production image and check pages
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash ops/build.sh "$GITHUB_SHA" agency:ci
+          docker run -d --name preview -p 127.0.0.1:3000:3000 --entrypoint node agency:ci server.js
+          trap 'docker logs preview | tail -40' ERR
+          url=http://127.0.0.1:3000
+          curl -fsS --retry 8 --retry-connrefused --retry-delay 2 "$url/_next/static/release-$GITHUB_SHA.txt" | grep -Fx "$GITHUB_SHA"
+          for path in / /services /about /process /contact /work /cyber-cafe; do
+            curl -fsS --max-time 30 "$url$path" -o page.html
+            grep -qi '<h1' page.html
+          done
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Publish tested main revision
+        run: |
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          git push origin HEAD:refs/heads/agency-ready
+      - name: Wait for Lightsail and verify public routes
+        run: |
+          url=https://metrotechseva.com
+          for n in {1..55}; do
+            if curl -fs --max-time 8 "$url/_next/static/release-$GITHUB_SHA.txt?check=$n" | grep -Fxq "$GITHUB_SHA"; then
+              sleep 45
+              curl -fsS "$url/_next/static/release-$GITHUB_SHA.txt?verify=$GITHUB_RUN_ID" | grep -Fx "$GITHUB_SHA"
+              for path in / /services /about /process /contact /work /cyber-cafe /print /api/print /api/health; do
+                curl -fsS --max-time 10 "$url$path" -o /dev/null
+              done
+              exit 0
+            fi
+            sleep 15
+          done
+          echo "::error::Release unconfirmed. Check journalctl -u agency-release on Lightsail."
+          exit 1
