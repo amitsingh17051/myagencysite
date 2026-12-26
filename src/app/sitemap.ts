@@ -1,15 +1,18 @@
 import type { MetadataRoute } from "next";
-import { getPublishedProjects } from "@/lib/data";
+import { getPublishedProjects, getServicesByScope } from "@/lib/data";
 import { getBaseUrl } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = getBaseUrl();
-  const projects = await getPublishedProjects();
+  const [projects, services] = await Promise.all([getPublishedProjects(), getServicesByScope("AGENCY")]);
 
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: `${baseUrl}/`, lastModified: new Date(), changeFrequency: "weekly", priority: 1.0 },
+    { url: `${baseUrl}/about`, priority: 0.8 },
+    { url: `${baseUrl}/process`, priority: 0.8 },
+    ...services.map(s => ({url: `${baseUrl}/services/${s.slug}`, lastModified: s.updatedAt, priority: 0.8})),
     { url: `${baseUrl}/services`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
     { url: `${baseUrl}/work`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/cyber-cafe`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.7 },

@@ -15,14 +15,21 @@ export const metadata: Metadata = {
 export default async function ContactPage({
   searchParams,
 }: {
-  searchParams: Promise<{ type?: string }>;
+  searchParams: Promise<{ type?: string; service?: string }>;
 }) {
-  const [{ type }, settings, faqs] = await Promise.all([
+  const [{ type, service }, settings, faqs] = await Promise.all([
     searchParams,
     getSiteSettings(),
     getFaqsByScope(),
   ]);
 
+  const interests = new Map([
+    ["web-application-development","Web Application Development"],
+    ["mobile-app-development","Mobile App Development"],
+    ["production-aws-deployment","AWS & Docker Production Setup"],
+    ["security-hardening","Security Hardening & Audit"],
+    ["technical-seo","Technical SEO & Performance"],
+  ]);
   const defaultType = type === "CAFE" ? "CAFE" : type === "GENERAL" ? "GENERAL" : "AGENCY";
   const waUrl = getWhatsappUrl(settings.whatsapp, `Hi ${settings.agencyName}, I'm reaching out from your website.`);
 
@@ -40,7 +47,7 @@ export default async function ContactPage({
 
       <div className="mt-12 grid gap-10 lg:grid-cols-12">
         <div className="lg:col-span-7">
-          <ContactForm defaultType={defaultType} />
+          <ContactForm key={defaultType + service} defaultService={interests.get(service || "")} defaultType={defaultType} />
         </div>
 
         <div className="space-y-5 lg:col-span-5">

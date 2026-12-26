@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CheckCircle2, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { getServicesByScope, getFaqsByScope } from "@/lib/data";
 import { ServiceIcon } from "@/components/public/ServiceIcon";
 import { FaqAccordion } from "@/components/public/FaqAccordion";
@@ -34,7 +34,7 @@ export default async function ServicesPage() {
         {agencyServices.map((service, idx) => (
           <article key={service.id} className="card-surface rounded-3xl p-7 sm:p-9">
             <div className="grid gap-8 md:grid-cols-12">
-              <div className="md:col-span-6">
+              <div className="md:col-span-8">
                 <div className="flex items-center gap-3">
                   <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#d4b886]/25 bg-[#d4b886]/10 text-[#d4b886]">
                     <ServiceIcon name={service.icon} className="h-5 w-5" />
@@ -43,39 +43,17 @@ export default async function ServicesPage() {
                 </div>
                 <h2 className="mt-5 text-2xl font-semibold text-[#f4f4f5]">{service.title}</h2>
                 <p className="mt-3 text-sm leading-relaxed text-zinc-300">
-                  {service.fullDesc || service.shortDesc}
+                  {service.shortDesc}
                 </p>
               </div>
 
-              <div className="flex flex-col justify-between md:col-span-6 md:border-l md:border-white/[0.07] md:pl-8">
-                <div>
-                  <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-zinc-500">
-                    What&apos;s Included
-                  </h3>
-                  <ul className="mt-4 space-y-2.5 text-sm text-zinc-300">
-                    {service.highlights.map((h) => (
-                      <li key={h} className="flex items-start gap-2.5">
-                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#d4b886]" />
-                        <span>{h}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="mt-6">
-                  <Link
-                    href="/contact?type=AGENCY"
-                    className="inline-flex items-center gap-1.5 text-sm font-medium text-[#d4b886] hover:text-[#e6d2ad]"
-                  >
-                    Discuss this service <ArrowUpRight className="h-4 w-4" />
-                  </Link>
-                </div>
-              </div>
+              <Link href={`/services/${service.slug}`} className="flex items-center gap-2 text-gold hover:underline md:col-span-4 md:justify-end">
+                View service <ArrowUpRight size={18} />
+              </Link>
             </div>
           </article>
         ))}
       </div>
-
       {agencyFaqs.length > 0 && (
         <div className="mt-20">
           <h2 className="font-display mb-6 text-4xl text-[#f4f4f5]">Frequently Asked Questions</h2>

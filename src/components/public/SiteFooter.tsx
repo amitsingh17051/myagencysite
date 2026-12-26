@@ -66,7 +66,9 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
           <div className="md:col-span-3">
             <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-zinc-500">Explore</h3>
             <ul className="mt-4 space-y-2.5 text-sm text-zinc-300">
-              <li><Link href="/services" className="hover:text-[#d4b886]">Agency Services</Link></li>
+              <li><Link href="/about" className="hover:text-[#d4b886]">About the agency</Link></li>
+            <li><Link href="/process" className="hover:text-[#d4b886]">How we work</Link></li>
+            <li><Link href="/services" className="hover:text-[#d4b886]">Agency Services</Link></li>
               <li><Link href="/work" className="hover:text-[#d4b886]">Portfolio &amp; Case Studies</Link></li>
               <li><Link href="/cyber-cafe" className="hover:text-[#d4b886]">{settings.cafeName} (Menu)</Link></li>
               <li><Link href="/contact" className="hover:text-[#d4b886]">Start a Project</Link></li>

@@ -3,12 +3,12 @@
 import { useState } from "react";
 import { Send, CheckCircle2 } from "lucide-react";
 
-export function ContactForm({ defaultType = "AGENCY" }: { defaultType?: "AGENCY" | "CAFE" | "GENERAL" }) {
+export function ContactForm({ defaultType = "AGENCY", defaultService }: { defaultService?: string; defaultType?: "AGENCY" | "CAFE" | "GENERAL" }) {
   const [type, setType] = useState<"AGENCY" | "CAFE" | "GENERAL">(defaultType);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
-  const [serviceInterest, setServiceInterest] = useState("Web Application Development");
+  const [serviceInterest, setServiceInterest] = useState(defaultService || "Web Application Development");
   const [budgetRange, setBudgetRange] = useState("");
   const [message, setMessage] = useState("");
   const [website, setWebsite] = useState(""); // honeypot

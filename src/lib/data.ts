@@ -3,8 +3,8 @@ import type { SiteSettings } from "@prisma/client";
 
 export const DEFAULT_SETTINGS: SiteSettings = {
   id: 1,
-  agencyName: "Northstar Studio",
-  cafeName: "Northstar Cyber Hub",
+  agencyName: "MetroTechSeva",
+  cafeName: "MetroTechSeva Cafe",
   tagline: "Web & Mobile Engineering · Security · SEO · Production",
   heroBadge: "Web & Mobile Agency · Built for Production",
   heroHeadline: "Web & mobile systems built to launch, rank, and stay secure.",
@@ -12,9 +12,9 @@ export const DEFAULT_SETTINGS: SiteSettings = {
     "From initial architecture to AWS deployment, security hardening, and technical SEO — we ship resilient software end to end.",
   aboutSummary:
     "Every build leaves our studio Dockerized, security-audited, Core-Web-Vitals tuned, and ready for real traffic.",
-  email: "hello@northstarstudio.example",
-  phone: "+91 98765 43210",
-  whatsapp: "919876543210",
+  email: "amitsingh@metrotechseva.com",
+  phone: "+91 87005 25407",
+  whatsapp: "918700525407",
   address: "Main Market Road, Near City Square, New Delhi 110001",
   city: "New Delhi",
   mapUrl: "https://maps.google.com/?q=New+Delhi",
@@ -29,7 +29,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   linkedinUrl: "",
   instagramUrl: "",
   twitterUrl: "",
-  seoTitle: "Northstar Studio — Web & Mobile Development Agency & Cyber Cafe",
+  seoTitle: "MetroTechSeva — Web & Mobile Development Agency & Cyber Cafe",
   seoDescription:
     "End-to-end web and mobile app development from build to AWS production, security hardening, and technical SEO. Plus neighborhood cyber cafe services.",
   seoKeywords: "web development agency, mobile app development, AWS deployment, Docker, security, SEO, cyber cafe",
@@ -72,6 +72,89 @@ export async function getProjectBySlug(slug: string) {
   }
 }
 
+const previewServices = [
+    {
+      title: "Web Application Development",
+      slug: "web-application-development",
+      scope: "AGENCY",
+      shortDesc: "Fast, scalable marketing sites, SaaS dashboards, e-commerce platforms, and custom admin portals.",
+      fullDesc:
+        "We build maintainable TypeScript and Next.js web applications designed for speed, accessibility, and effortless content updates through tailored backend dashboards.",
+      highlights: [
+        "Next.js App Router, React, TypeScript & Tailwind CSS",
+        "Custom CMS / Admin dashboards with role-based access",
+        "PostgreSQL database design, REST APIs & third-party integrations",
+        "Mobile-first responsive design & Core Web Vitals optimization",
+      ],
+      icon: "Globe",
+      sortOrder: 1,
+    },
+    {
+      title: "Mobile App Development",
+      slug: "mobile-app-development",
+      scope: "AGENCY",
+      shortDesc: "Cross-platform iOS & Android apps engineered with smooth UX, offline readiness, and secure APIs.",
+      fullDesc:
+        "Ship to both Google Play and the Apple App Store from a shared, well-structured codebase — complete with push notifications, analytics, authentication, and store release support.",
+      highlights: [
+        "React Native & Expo / Flutter cross-platform builds",
+        "Secure JWT/session auth, payments & push notifications",
+        "Backend API engineering & real-time syncing",
+        "Play Store & App Store build, review & launch handling",
+      ],
+      icon: "Smartphone",
+      sortOrder: 2,
+    },
+    {
+      title: "Production & AWS Deployment",
+      slug: "production-aws-deployment",
+      scope: "AGENCY",
+      shortDesc: "Dockerized deployments, CI/CD pipelines, SSL automation, backups, and uptime monitoring on AWS.",
+      fullDesc:
+        "Stop fighting fragile manual server setups. We containerize your stack with Docker Compose or ECS, automate SSL and zero-downtime deploys, and configure nightly off-server backups.",
+      highlights: [
+        "Multi-stage Docker builds & Compose / ECS architectures",
+        "AWS Lightsail, EC2, RDS, S3 & CloudFront setup",
+        "Certbot / Caddy SSL, Nginx reverse proxy & firewall rules",
+        "Automated PostgreSQL backups & GitHub Actions CI/CD",
+      ],
+      icon: "Server",
+      sortOrder: 3,
+    },
+    {
+      title: "Security Hardening & Audits",
+      slug: "security-hardening",
+      scope: "AGENCY",
+      shortDesc: "OWASP-aligned hardening, auth security, strict headers, input validation, and vulnerability fixes.",
+      fullDesc:
+        "Security isn't bolted on after launch. Every project receives defense-in-depth reviews covering authentication, authorization, uploads, headers, database isolation, and server posture.",
+      highlights: [
+        "Argon2/bcrypt auth, HttpOnly cookies, CSRF & rate limiting",
+        "Strict CSP, HSTS, X-Frame-Options & API validation",
+        "SQLi/XSS/SSRF review & safe file upload pipelines",
+        "Linux firewall, non-root containers & secrets hygiene",
+      ],
+      icon: "ShieldCheck",
+      sortOrder: 4,
+    },
+    {
+      title: "Technical SEO & Growth",
+      slug: "technical-seo",
+      scope: "AGENCY",
+      shortDesc: "Search-engine architecture, structured data, dynamic sitemaps, and blazing Core Web Vitals.",
+      fullDesc:
+        "Great products deserve to be discovered. We combine clean SSR HTML, JSON-LD rich schemas, metadata workflows, and local SEO foundations so search engines index you cleanly.",
+      highlights: [
+        "SSR/ISR rendering, clean URL structure & canonical tags",
+        "Dynamic XML sitemaps, robots.txt & Open Graph previews",
+        "JSON-LD schemas (Organization, LocalBusiness, FAQ, Product)",
+        "Performance tuning for LCP, INP & CLS scores",
+      ],
+      icon: "SearchCheck",
+      sortOrder: 5,
+    },
+    ].map(item => ({ ...item, id: item.slug, isActive: true, scope: "AGENCY" as const, createdAt: new Date(0), updatedAt: new Date(0) }));
+
 export async function getServicesByScope(scope: "AGENCY" | "CAFE") {
   try {
     return await prisma.service.findMany({
@@ -79,7 +162,7 @@ export async function getServicesByScope(scope: "AGENCY" | "CAFE") {
       orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }],
     });
   } catch {
-    return [];
+    return process.env.NODE_ENV === "development" && scope === "AGENCY" ? previewServices : [];
   }
 }
 
