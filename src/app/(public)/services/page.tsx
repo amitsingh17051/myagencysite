@@ -1,65 +1,84 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { getServicesByScope, getFaqsByScope } from "@/lib/data";
+import { getServicesByScope, getFaqsByScope, getPublishedProjects } from "@/lib/data";
 import { ServiceIcon } from "@/components/public/ServiceIcon";
 import { FaqAccordion } from "@/components/public/FaqAccordion";
+import { WorkFilterGrid } from "@/components/public/WorkFilterGrid";
+import { industries } from "../industries/data";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Services — Web, Mobile, AWS, Security & SEO",
-  description: "Full-lifecycle web and mobile development, Dockerized AWS deployments, OWASP security hardening, and technical SEO.",
+export const metadata = {
+  title: "Services, Industries & Work",
+  description: "Explore our web and mobile development, AWS, security and SEO services, six industry solutions and published project case studies.",
 };
 
 export default async function ServicesPage() {
-  const [agencyServices, agencyFaqs] = await Promise.all([
+  const [services, projects, faqs] = await Promise.all([
     getServicesByScope("AGENCY"),
+    getPublishedProjects(),
     getFaqsByScope("AGENCY"),
   ]);
 
   return (
-    <section className="mx-auto max-w-6xl px-5 py-16 sm:px-6 sm:py-20">
-      <div className="max-w-3xl">
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#d4b886]">Agency Services</p>
-        <h1 className="font-display mt-3 text-5xl leading-[1.06] text-[#f4f4f5] sm:text-6xl">
-          From first commit to <em className="text-[#e6d2ad]">hardened production.</em>
-        </h1>
-        <p className="mt-4 text-base leading-relaxed text-zinc-400">
-          Whether you need a complete web platform, a cross-platform mobile app, Dockerized AWS hosting, security hardening, or technical SEO — we handle the entire lifecycle cleanly.
-        </p>
-      </div>
-
-      <div className="mt-14 space-y-6">
-        {agencyServices.map((service, idx) => (
-          <article key={service.id} className="card-surface rounded-3xl p-7 sm:p-9">
-            <div className="grid gap-8 md:grid-cols-12">
-              <div className="md:col-span-8">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#d4b886]/25 bg-[#d4b886]/10 text-[#d4b886]">
-                    <ServiceIcon name={service.icon} className="h-5 w-5" />
-                  </div>
-                  <span className="font-mono text-xs text-zinc-500">0{idx + 1}</span>
-                </div>
-                <h2 className="mt-5 text-2xl font-semibold text-[#f4f4f5]">{service.title}</h2>
-                <p className="mt-3 text-sm leading-relaxed text-zinc-300">
-                  {service.shortDesc}
-                </p>
-              </div>
-
-              <Link href={`/services/${service.slug}`} className="flex items-center gap-2 text-gold hover:underline md:col-span-4 md:justify-end">
-                View service <ArrowUpRight size={18} />
-              </Link>
-            </div>
-          </article>
+    <div className="mx-auto max-w-6xl px-5 py-12 sm:px-6 sm:py-16">
+      <p className="text-xs font-semibold uppercase tracking-[.18em] text-gold">Metro Tech Seva / Agency</p>
+      <h1 className="font-display mt-4 text-5xl leading-tight sm:text-7xl">
+        Services, industries <em className="text-gold-soft">&amp; work.</em>
+      </h1>
+      <nav aria-label="On this page" className="sticky top-[73px] z-20 mt-7 flex gap-1 border-y border-white/10 bg-obsidian/95 py-3 text-sm backdrop-blur-lg sm:top-[69px]">
+        {["Services", "Industries", "Work"].map(label => (
+          <a key={label} href={"#" + label.toLowerCase()} className="rounded-full px-3 py-2 text-gold-soft hover:bg-gold/10 sm:px-5">{label}</a>
         ))}
-      </div>
-      {agencyFaqs.length > 0 && (
-        <div className="mt-20">
-          <h2 className="font-display mb-6 text-4xl text-[#f4f4f5]">Frequently Asked Questions</h2>
-          <FaqAccordion items={agencyFaqs} />
+      </nav>
+
+      <section id="services" className="scroll-mt-36 pt-10">
+        <h2 className="font-display text-4xl sm:text-5xl">What we do</h2>
+        <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {services.map(service => (
+            <Link key={service.id} href={"/services/" + service.slug} className="card-surface rounded-2xl p-6">
+              <div className="flex items-center justify-between text-gold">
+                <ServiceIcon name={service.icon} className="size-6" />
+                <ArrowUpRight size={20} />
+              </div>
+              <h3 className="mt-5 text-xl font-semibold">{service.title}</h3>
+              <p className="mt-3 text-sm leading-6 text-zinc-300">{service.shortDesc}</p>
+            </Link>
+          ))}
+          <Link href="/cost-calculator" className="flex flex-col justify-between gap-6 rounded-2xl border border-gold/30 bg-gold/10 p-6 text-gold-soft">
+            <div><h3 className="font-display text-3xl">Plan your budget</h3>
+            <p className="mt-2 text-sm leading-6">Choose features and compare estimated costs and delivery times.</p></div>
+            <span className="flex items-center gap-2 text-sm">Open calculator <ArrowUpRight size={17}/></span>
+          </Link>
         </div>
+      </section>
+
+      <section id="industries" className="scroll-mt-36 pt-14">
+        <h2 className="font-display text-4xl sm:text-5xl">Industries we serve</h2>
+        <p className="mt-3 text-muted">Compare a starter website with a custom application for your business.</p>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {industries.map(({name, slug, icon: Icon, title, steps}) => (
+            <Link key={slug} href={"/industries/" + slug} className="card-surface rounded-2xl p-6">
+              <div className="flex items-center justify-between text-gold"><Icon size={25}/><ArrowUpRight size={20}/></div>
+              <h3 className="font-display mt-5 text-3xl">{name}</h3>
+              <p className="mt-2 text-sm text-gold-soft">{title}</p>
+              <p className="mt-4 border-t border-white/10 pt-4 text-sm leading-6 text-muted">{steps.map(step => step[0]).join(" → ")}</p>
+            </Link>
+          ))}
+        </div>
+        <Link href="/contact?type=AGENCY" className="mt-6 inline-flex items-center gap-2 text-gold-soft">Tell us about another industry <ArrowUpRight size={16}/></Link>
+      </section>
+
+      <section id="work" className="scroll-mt-36 pt-14">
+        <h2 className="font-display mb-6 text-4xl sm:text-5xl">Our work &amp; case studies</h2>
+        <WorkFilterGrid projects={projects} />
+      </section>
+      {faqs.length > 0 && (
+        <section className="mt-14">
+          <h2 className="font-display mb-6 text-4xl">Frequently asked questions</h2>
+          <FaqAccordion items={faqs} />
+        </section>
       )}
-    </section>
+    </div>
   );
 }

@@ -26,9 +26,9 @@ jobs:
           trap 'docker logs preview | tail -40' ERR
           url=http://127.0.0.1:3000
           curl -fsS --retry 12 --retry-all-errors --retry-delay 2 --max-time 8 "$url/_next/static/release-$GITHUB_SHA.txt" | grep -Fx "$GITHUB_SHA"
-          for path in / /services /about /process /contact /work /cyber-cafe; do
+          for path in / /services /about /process /contact /work /industries /cyber-cafe; do
             echo "Testing $path"
-            curl -fsS --max-time 30 "$url$path" -o page.html
+            curl -fsSL --max-redirs 3 --max-time 30 "$url$path" -o page.html
             grep -qi '<h1' page.html
           done
   deploy:
@@ -52,8 +52,8 @@ jobs:
             if curl -fs --max-time 8 "$url/_next/static/release-$GITHUB_SHA.txt?check=$n" | grep -Fxq "$GITHUB_SHA"; then
               sleep 45
               curl -fsS "$url/_next/static/release-$GITHUB_SHA.txt?verify=$GITHUB_RUN_ID" | grep -Fx "$GITHUB_SHA"
-              for path in / /services /about /process /contact /work /cyber-cafe /print /api/print /api/health; do
-                curl -fsS --max-time 10 "$url$path" -o /dev/null
+              for path in / /services /about /process /contact /work /industries /cyber-cafe /print /api/print /api/health; do
+                curl -fsSL --max-redirs 3 --max-time 10 "$url$path" -o /dev/null
               done
               exit 0
             fi

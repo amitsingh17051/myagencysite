@@ -23,6 +23,7 @@ export function WorkFilterGrid({ projects }: { projects: Project[] }) {
         {filters.map((f) => (
           <button
             key={f.key}
+            aria-pressed={active === f.key}
             type="button"
             onClick={() => setActive(f.key)}
             className={`rounded-full border px-4 py-2 text-xs font-medium transition ${
@@ -38,7 +39,7 @@ export function WorkFilterGrid({ projects }: { projects: Project[] }) {
 
       {visible.length === 0 ? (
         <div className="card-surface rounded-2xl p-10 text-center text-sm text-zinc-400">
-          No published projects in this category yet. Add or update projects from the admin panel.
+          {projects.length ? "No projects in this category yet. Try All Projects." : "Project examples are available on request."}
         </div>
       ) : (
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">

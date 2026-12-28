@@ -18,7 +18,7 @@ export default async function Industry({params}:Props){
   const quote=estimate(0,[],false,false);
   const contact="/contact?type=AGENCY&industry="+slug;
   return <article className="mx-auto max-w-6xl px-5 py-12 sm:px-6 sm:py-16">
-    <Link href="/industries" className="inline-flex items-center gap-2 text-sm text-muted hover:text-gold"><ArrowLeft size={15}/>All industries</Link>
+    <Link href="/services#industries" className="inline-flex items-center gap-2 text-sm text-muted hover:text-gold"><ArrowLeft size={15}/>All industries</Link>
     <div className="mt-8 grid items-start gap-10 lg:grid-cols-[1.55fr_1fr]">
       <div>
         <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[.18em] text-gold"><Icon size={23}/>{name}</p>

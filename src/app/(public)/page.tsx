@@ -39,7 +39,7 @@ export default async function HomePage() {
               <ArrowUpRight className="h-4 w-4" />
             </Link>
             <Link
-              href="/work"
+              href="/services#work"
               className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-6 py-3.5 text-sm font-medium text-[#f4f4f5] transition hover:border-white/30 hover:bg-white/[0.06]"
             >
               View Case Studies
@@ -126,7 +126,7 @@ export default async function HomePage() {
               Built, secured &amp; shipped <em className="text-[#e6d2ad]">to production.</em>
             </h2>
           </div>
-          <Link href="/work" className="inline-flex items-center gap-1.5 text-sm font-medium text-[#d4b886] hover:text-[#e6d2ad]">
+          <Link href="/services#work" className="inline-flex items-center gap-1.5 text-sm font-medium text-[#d4b886] hover:text-[#e6d2ad]">
             View full portfolio <ArrowRight className="h-4 w-4" />
           </Link>
         </div>

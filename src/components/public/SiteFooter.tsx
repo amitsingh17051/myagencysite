@@ -69,7 +69,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
               <li><Link href="/about" className="hover:text-[#d4b886]">About the agency</Link></li>
             <li><Link href="/process" className="hover:text-[#d4b886]">How we work</Link></li>
             <li><Link href="/services" className="hover:text-[#d4b886]">Agency Services</Link></li>
-              <li><Link href="/work" className="hover:text-[#d4b886]">Portfolio &amp; Case Studies</Link></li>
+              <li><Link href="/services#work" className="hover:text-[#d4b886]">Portfolio &amp; Case Studies</Link></li>
               <li><Link href="/cyber-cafe" className="hover:text-[#d4b886]">{settings.cafeName} (Menu)</Link></li>
               <li><Link href="/contact" className="hover:text-[#d4b886]">Start a Project</Link></li>
             </ul>

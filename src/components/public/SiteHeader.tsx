@@ -11,10 +11,8 @@ interface SiteHeaderProps {
 }
 
 const navItems = [
-  { href: "/services", label: "Services" },
+  { href: "/services", label: "Services & Work" },
   { href: "/cost-calculator", label: "Cost Calculator" },
-  { href: "/industries", label: "Industries" },
-  { href: "/work", label: "Work" },
   { href: "/about", label: "About" },
   { href: "/process", label: "Process" },
   { href: "/cyber-cafe", label: "Cyber Cafe" },
@@ -23,6 +21,7 @@ const navItems = [
 
 export function SiteHeader({ agencyName, cafeName }: SiteHeaderProps) {
   const pathname = usePathname();
+  const current = /^\/(industries|work)\//.test(pathname) ? "/services" : pathname;
   const [open, setOpen] = useState(false);
 
   return (
@@ -40,9 +39,9 @@ export function SiteHeader({ agencyName, cafeName }: SiteHeaderProps) {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-1 xl:flex" aria-label="Primary navigation">
+        <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary navigation">
           {navItems.map((item) => {
-            const active = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href));
+            const active = pathname === item.href || (item.href !== "/" && current.startsWith(item.href));
             return (
               <Link
                 key={item.href}
@@ -70,7 +69,7 @@ export function SiteHeader({ agencyName, cafeName }: SiteHeaderProps) {
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 text-zinc-200 xl:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 text-zinc-200 lg:hidden"
           aria-label="Toggle menu"
           aria-expanded={open}
         >
@@ -79,7 +78,7 @@ export function SiteHeader({ agencyName, cafeName }: SiteHeaderProps) {
       </div>
 
       {open && (
-        <nav className="border-t border-white/[0.07] bg-[#0c0d10]/95 px-5 py-4 xl:hidden" aria-label="Mobile navigation">
+        <nav className="border-t border-white/[0.07] bg-[#0c0d10]/95 px-5 py-4 lg:hidden" aria-label="Mobile navigation">
           <div className="flex flex-col gap-1">
             {navItems.map((item) => (
               <Link
@@ -88,7 +87,7 @@ export function SiteHeader({ agencyName, cafeName }: SiteHeaderProps) {
                 href={item.href}
                 onClick={() => setOpen(false)}
                 className={`rounded-xl px-3.5 py-2.5 text-sm ${
-                  pathname.startsWith(item.href)
+                  current.startsWith(item.href)
                     ? "bg-white/[0.08] text-[#f4f4f5]"
                     : "text-zinc-300 hover:bg-white/[0.04]"
                 }`}

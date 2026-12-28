@@ -13,7 +13,7 @@ export default async function About() {
       <article>
         <h2 className="font-display text-4xl text-gold">The agency</h2>
         <p className="my-5 leading-7 text-zinc-300">A shop owner needs to update prices. A customer wants to book from a phone. We turn everyday tasks like these into screens you can try, then build the software and set up its hosting.</p>
-        <Link href="/work" className="text-gold hover:underline">Explore our work →</Link>
+        <Link href="/services#work" className="text-gold hover:underline">Explore our work →</Link>
       </article>
       <article>
         <h2 className="font-display text-4xl text-gold">{site.cafeName}</h2>

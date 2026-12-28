@@ -51,7 +51,7 @@ export default async function ProjectDetailPage({
       />
 
       <Link
-        href="/work"
+        href="/services#work"
         className="inline-flex items-center gap-1.5 text-sm text-zinc-400 transition hover:text-[#d4b886]"
       >
         <ArrowLeft className="h-4 w-4" />
