@@ -1,3 +1,4 @@
+import { TemplateGallery } from "../TemplateGallery";
 import Link from "next/link";
 import {notFound} from "next/navigation";
 import {ArrowLeft,ArrowUpRight,ArrowRight} from "lucide-react";
@@ -25,6 +26,7 @@ export default async function Industry({params}:Props){
         <h1 className="font-display mt-5 text-5xl leading-[1.06] sm:text-6xl">{title}</h1>
         <p className="mt-5 max-w-xl text-lg leading-8 text-zinc-300">{lead}</p>
         <Link href={contact} className="mt-7 inline-flex items-center gap-2 rounded-full bg-gold px-6 py-3 text-sm font-semibold text-obsidian hover:bg-gold-soft">Request a consultation <ArrowUpRight size={17}/></Link>
+        <a href="#templates" className="mt-5 block text-gold-soft hover:underline">Preview 2 free templates ↓</a>
       </div>
       <aside className="rounded-3xl border border-gold/25 bg-gradient-to-br from-[#2b251f] to-[#141519] p-7">
         <h2 className="text-xs uppercase tracking-widest text-gold">Starter website · Up to 5 pages</h2>
@@ -35,6 +37,7 @@ export default async function Industry({params}:Props){
         <Link href="/cost-calculator" className="mt-5 inline-flex items-center gap-2 text-sm text-gold-soft">Customise your estimate <ArrowRight size={16}/></Link>
       </aside>
     </div>
+    <TemplateGallery slug={slug} name={name} />
     <section className="mt-16 border-t border-white/10 pt-10">
       <p className="text-xs uppercase tracking-widest text-gold">Custom application · Quoted separately</p>
       <h2 className="font-display mt-3 text-4xl sm:text-5xl">How the software could work</h2>

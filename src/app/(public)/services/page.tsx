@@ -55,15 +55,18 @@ export default async function ServicesPage() {
 
       <section id="industries" className="scroll-mt-36 pt-14">
         <h2 className="font-display text-4xl sm:text-5xl">Industries we serve</h2>
-        <p className="mt-3 text-muted">Compare a starter website with a custom application for your business.</p>
+        <p className="mt-3 text-muted">Explore 12 free website templates across six industries. Preview and download any design as editable HTML.</p>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {industries.map(({name, slug, icon: Icon, title, steps}) => (
-            <Link key={slug} href={"/industries/" + slug} className="card-surface rounded-2xl p-6">
+            <article key={slug} className="card-surface rounded-2xl p-6">
+            <Link href={"/industries/" + slug} className="block hover:text-gold">
               <div className="flex items-center justify-between text-gold"><Icon size={25}/><ArrowUpRight size={20}/></div>
               <h3 className="font-display mt-5 text-3xl">{name}</h3>
               <p className="mt-2 text-sm text-gold-soft">{title}</p>
               <p className="mt-4 border-t border-white/10 pt-4 text-sm leading-6 text-muted">{steps.map(step => step[0]).join(" → ")}</p>
             </Link>
+            <Link href={"/industries/" + slug + "#templates"} className="mt-4 inline-flex text-sm text-gold-soft hover:underline">View 2 templates →</Link>
+            </article>
           ))}
         </div>
         <Link href="/contact?type=AGENCY" className="mt-6 inline-flex items-center gap-2 text-gold-soft">Tell us about another industry <ArrowUpRight size={16}/></Link>
