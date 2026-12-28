@@ -1,3 +1,4 @@
+import { industryFor } from "../industries/data";
 import type { Metadata } from "next";
 import { Mail, Phone, MapPin, Clock, ArrowUpRight } from "lucide-react";
 import { getSiteSettings, getFaqsByScope } from "@/lib/data";
@@ -15,14 +16,16 @@ export const metadata: Metadata = {
 export default async function ContactPage({
   searchParams,
 }: {
-  searchParams: Promise<{ type?: string; service?: string }>;
+  searchParams: Promise<{ type?: string; service?: string; industry?: string; scope?: string }>;
 }) {
-  const [{ type, service }, settings, faqs] = await Promise.all([
+  const [{ type, service, industry, scope }, settings, faqs] = await Promise.all([
     searchParams,
     getSiteSettings(),
     getFaqsByScope(),
   ]);
 
+  const sector = industryFor(industry || "");
+  const brief = sector ? `I would like to discuss ${scope === "custom" ? "a custom application" : "a project"} for ${sector.name.toLowerCase()}. I am interested in ${sector.title.toLowerCase()}.` : "";
   const interests = new Map([
     ["web-application-development","Web Application Development"],
     ["mobile-app-development","Mobile App Development"],
@@ -47,7 +50,7 @@ export default async function ContactPage({
 
       <div className="mt-12 grid gap-10 lg:grid-cols-12">
         <div className="lg:col-span-7">
-          <ContactForm key={defaultType + service} defaultService={interests.get(service || "")} defaultType={defaultType} />
+          <ContactForm key={defaultType + service + brief} initialMessage={brief} defaultService={interests.get(service || "")} defaultType={defaultType} />
         </div>
 
         <div className="space-y-5 lg:col-span-5">
