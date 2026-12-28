@@ -156,6 +156,7 @@ export function ContactForm({ defaultType = "AGENCY", defaultService, estimate }
               onChange={(e) => setServiceInterest(e.target.value)}
             >
               <option value="Web Application Development" className="bg-[#12141a]">Web Application Development</option>
+              <option value="AI Solutions" className="bg-[#12141a]">AI Solutions</option>
               <option value="Mobile App Development" className="bg-[#12141a]">Mobile App Development</option>
               <option value="AWS & Docker Production Setup" className="bg-[#12141a]">AWS &amp; Docker Deployment</option>
               <option value="Security Hardening & Audit" className="bg-[#12141a]">Security Hardening &amp; Audit</option>

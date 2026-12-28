@@ -12,6 +12,7 @@ interface SiteHeaderProps {
 
 const navItems = [
   { href: "/services", label: "Services" },
+  { href: "/ai-solutions", label: "AI Solutions" },
   { href: "/cost-calculator", label: "Cost Calculator" },
   { href: "/work", label: "Work" },
   { href: "/about", label: "About" },
@@ -39,7 +40,7 @@ export function SiteHeader({ agencyName, cafeName }: SiteHeaderProps) {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary navigation">
+        <nav className="hidden items-center gap-1 xl:flex" aria-label="Primary navigation">
           {navItems.map((item) => {
             const active = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href));
             return (
@@ -69,7 +70,7 @@ export function SiteHeader({ agencyName, cafeName }: SiteHeaderProps) {
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 text-zinc-200 lg:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 text-zinc-200 xl:hidden"
           aria-label="Toggle menu"
           aria-expanded={open}
         >
@@ -78,7 +79,7 @@ export function SiteHeader({ agencyName, cafeName }: SiteHeaderProps) {
       </div>
 
       {open && (
-        <nav className="border-t border-white/[0.07] bg-[#0c0d10]/95 px-5 py-4 lg:hidden" aria-label="Mobile navigation">
+        <nav className="border-t border-white/[0.07] bg-[#0c0d10]/95 px-5 py-4 xl:hidden" aria-label="Mobile navigation">
           <div className="flex flex-col gap-1">
             {navItems.map((item) => (
               <Link

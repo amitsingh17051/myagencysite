@@ -24,6 +24,7 @@ export default async function ContactPage({
   ]);
 
   const interests = new Map([
+    ["ai-solutions","AI Solutions"],
     ["web-application-development","Web Application Development"],
     ["mobile-app-development","Mobile App Development"],
     ["production-aws-deployment","AWS & Docker Production Setup"],
