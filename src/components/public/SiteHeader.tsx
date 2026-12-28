@@ -12,6 +12,7 @@ interface SiteHeaderProps {
 
 const navItems = [
   { href: "/services", label: "Services" },
+  { href: "/cost-calculator", label: "Cost Calculator" },
   { href: "/work", label: "Work" },
   { href: "/about", label: "About" },
   { href: "/process", label: "Process" },
@@ -46,7 +47,7 @@ export function SiteHeader({ agencyName, cafeName }: SiteHeaderProps) {
                 key={item.href}
                 aria-current={pathname === item.href ? "page" : undefined}
                 href={item.href}
-                className={`rounded-full px-3 py-1.5 text-sm transition-colors ${
+                className={`rounded-full px-2 py-1.5 text-sm transition-colors ${
                   active
                     ? "bg-white/[0.08] text-[#f4f4f5]"
                     : "text-zinc-400 hover:bg-white/[0.04] hover:text-[#f4f4f5]"

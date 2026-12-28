@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Send, CheckCircle2 } from "lucide-react";
 
-export function ContactForm({ defaultType = "AGENCY", defaultService }: { defaultService?: string; defaultType?: "AGENCY" | "CAFE" | "GENERAL" }) {
+export function ContactForm({ defaultType = "AGENCY", defaultService, estimate }: { estimate?: {project:string; range:string; summary:string};  defaultService?: string; defaultType?: "AGENCY" | "CAFE" | "GENERAL" }) {
   const [type, setType] = useState<"AGENCY" | "CAFE" | "GENERAL">(defaultType);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -29,9 +29,9 @@ export function ContactForm({ defaultType = "AGENCY", defaultService }: { defaul
           name,
           email,
           phone,
-          serviceInterest: type === "AGENCY" ? serviceInterest : type === "CAFE" ? "Cyber Cafe Inquiry" : "General",
-          budgetRange: type === "AGENCY" ? budgetRange : "",
-          message,
+          serviceInterest: estimate ? estimate.project : type === "AGENCY" ? serviceInterest : type === "CAFE" ? "Cyber Cafe Inquiry" : "General",
+          budgetRange: estimate ? estimate.range : type === "AGENCY" ? budgetRange : "",
+          message: estimate ? estimate.summary + "\n\n" + message : message,
           website,
         }),
       });
@@ -58,7 +58,7 @@ export function ContactForm({ defaultType = "AGENCY", defaultService }: { defaul
 
   return (
     <form onSubmit={handleSubmit} className="card-surface space-y-5 rounded-2xl p-6 sm:p-8" noValidate>
-      {/* Inquiry Type */}
+      {estimate ? <p className="whitespace-pre-line text-sm text-gold-soft">{estimate.summary}</p> : (
       <div>
         <label className="mb-2 block text-xs font-medium uppercase tracking-wider text-zinc-400">
           What can we help with?
@@ -87,7 +87,7 @@ export function ContactForm({ defaultType = "AGENCY", defaultService }: { defaul
         </div>
       </div>
 
-      {/* Honeypot hidden from real visitors */}
+      )} {/* Honeypot hidden from real visitors */}
       <div className="hidden" aria-hidden="true">
         <label htmlFor="website-hp">Website</label>
         <input
@@ -144,7 +144,7 @@ export function ContactForm({ defaultType = "AGENCY", defaultService }: { defaul
           />
         </div>
 
-        {type === "AGENCY" && (
+        {!estimate && type === "AGENCY" && (
           <div>
             <label htmlFor="c-service" className="mb-1.5 block text-xs font-medium text-zinc-300">
               Primary Need
@@ -166,7 +166,7 @@ export function ContactForm({ defaultType = "AGENCY", defaultService }: { defaul
         )}
       </div>
 
-      {type === "AGENCY" && (
+      {!estimate && type === "AGENCY" && (
         <div>
           <label htmlFor="c-budget" className="mb-1.5 block text-xs font-medium text-zinc-300">
             Estimated Budget (optional)
@@ -183,12 +183,13 @@ export function ContactForm({ defaultType = "AGENCY", defaultService }: { defaul
 
       <div>
         <label htmlFor="c-message" className="mb-1.5 block text-xs font-medium text-zinc-300">
-          {type === "AGENCY" ? "Project Details *" : "How can we help? *"}
+          {type === "AGENCY" ? (estimate ? "Additional notes (optional)" : "Project Details *") : "How can we help? *"}
         </label>
         <textarea
           id="c-message"
           rows={4}
-          required
+          maxLength={estimate ? 2500 : 3000}
+          required={!estimate}
           className="input-dark resize-y"
           placeholder={
             type === "AGENCY"
