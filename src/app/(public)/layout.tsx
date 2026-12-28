@@ -1,3 +1,4 @@
+import "./agency.css";
 import { getSiteSettings } from "@/lib/data";
 import { buildOrganizationJsonLd } from "@/lib/seo";
 import { SiteHeader } from "@/components/public/SiteHeader";
@@ -10,10 +11,10 @@ export default async function PublicLayout({ children }: { children: React.React
   const settings = await getSiteSettings();
 
   return (
-    <div className="relative flex min-h-screen flex-col">
-      <div className="bg-aurora pointer-events-none fixed inset-0 -z-10" aria-hidden="true" />
+    <div className="mts relative flex min-h-screen flex-col">
+
       <JsonLd data={buildOrganizationJsonLd(settings)} />
-      <SiteHeader agencyName={settings.agencyName} cafeName={settings.cafeName} />
+      <SiteHeader agencyName={settings.agencyName} />
       <main className="flex-1">{children}</main>
       <SiteFooter settings={settings} />
     </div>
