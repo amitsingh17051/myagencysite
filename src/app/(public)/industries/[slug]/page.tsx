@@ -1,3 +1,4 @@
+import photos from "../photography.json";
 import { TemplateGallery } from "../TemplateGallery";
 import Link from "next/link";
 import {notFound} from "next/navigation";
@@ -37,7 +38,7 @@ export default async function Industry({params}:Props){
         <Link href="/cost-calculator" className="mt-5 inline-flex items-center gap-2 text-sm text-gold-soft">Customise your estimate <ArrowRight size={16}/></Link>
       </aside>
     </div>
-    <TemplateGallery slug={slug} name={name} />
+    <TemplateGallery photos={photos[slug as keyof typeof photos]} slug={slug} name={name} />
     <section className="mt-16 border-t border-white/10 pt-10">
       <p className="text-xs uppercase tracking-widest text-gold">Custom application · Quoted separately</p>
       <h2 className="font-display mt-3 text-4xl sm:text-5xl">How the software could work</h2>

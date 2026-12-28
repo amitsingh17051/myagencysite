@@ -4,13 +4,13 @@ import { useState } from "react";
 import { Download, Monitor, Smartphone } from "lucide-react";
 import { designs, renderSite } from "./templates";
 
-export function TemplateGallery({slug, name}:{slug:string; name:string}) {
+export function TemplateGallery({slug, name, photos}:{slug:string; name:string; photos:string[]}) {
   const options = designs.filter(d => d[0] === slug);
   const [selected, choose] = useState(0);
   const [mobile, resize] = useState(false);
   const design = options[selected];
   if (!design) return null;
-  const html = renderSite(design);
+  const html = renderSite(design, photos[selected]);
   const file = slug + "-" + design[1].toLowerCase().replace(/[^a-z]+/g, "-") + ".html";
 
   function download() {
@@ -27,7 +27,7 @@ export function TemplateGallery({slug, name}:{slug:string; name:string}) {
   return <section id="templates" className="mt-14 scroll-mt-28 border-t border-white/10 pt-10">
     <p className="text-xs uppercase tracking-widest text-gold">Free starter designs</p>
     <h2 className="font-display mt-3 text-4xl sm:text-5xl">{name} website templates</h2>
-    <p className="mt-3 max-w-2xl leading-7 text-muted">Choose a design and download an editable, single-page HTML site. Replace the sample content and email address before publishing. Booking, payments and other backend features require separate setup.</p>
+    <p className="mt-3 max-w-2xl leading-7 text-muted">Try the interactive previews and download an editable HTML site with embedded photography. Replace the sample content and email address before publishing. Booking, payments and other backend features require separate setup.</p>
     <div className="my-5 flex flex-wrap items-center justify-between gap-4">
       <div role="group" aria-label="Template design" className="flex flex-wrap gap-2">
         {options.map((d,i)=><button key={d[1]} aria-pressed={i===selected} onClick={()=>choose(i)}
@@ -41,8 +41,8 @@ export function TemplateGallery({slug, name}:{slug:string; name:string}) {
       </div>
     </div>
     <div className="rounded-2xl border border-white/10 bg-white/5 p-1 sm:p-3">
-      <iframe key={file} title={design[1]+" website preview"} sandbox="" srcDoc={html}
-        className={"mx-auto block h-[540px] w-full rounded-xl bg-white "+(mobile?"max-w-[390px]":"")} />
+      <iframe key={file} title={design[1]+" website preview"} sandbox="allow-scripts" srcDoc={html}
+        className={"mx-auto block h-[680px] w-full rounded-xl bg-white "+(mobile?"max-w-[390px]":"")} />
     </div>
     <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
       <span className="text-sm text-muted">{file} · Works offline</span>
