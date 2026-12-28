@@ -1,3 +1,4 @@
+import {Brand} from "./Brand";
 import Link from "next/link";
 import type { SiteSettings } from "@prisma/client";
 import { getWhatsappUrl, safeHref } from "@/lib/format";
@@ -12,10 +13,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
       <div className="mx-auto max-w-6xl px-5 py-14 sm:px-6">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-5">
-            <div className="flex items-center gap-2.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#d4b886]" />
-              <span className="text-base font-semibold text-[#f4f4f5]">{settings.agencyName}</span>
-            </div>
+            <Link href="/" aria-label="Metro Tech Seva home"><Brand full/></Link>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-zinc-400">
               {settings.tagline}. Built from development to AWS production with security and technical SEO baked in.
             </p>

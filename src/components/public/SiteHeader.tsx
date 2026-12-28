@@ -1,4 +1,5 @@
 "use client";
+import {Brand} from "./Brand";
 import Link from "next/link";
 import { useState } from "react";
 import { usePathname } from "next/navigation";
@@ -17,8 +18,7 @@ export function SiteHeader({agencyName}:{agencyName:string}){
     <header className="mts-head">
       <div className="mts-wrap mts-row">
         <Link href="/" className="mts-logo" onClick={()=>setOpen(false)} aria-label={agencyName+" home"}>
-          <svg aria-hidden="true" viewBox="0 0 40 32" width="37" fill="currentColor"><path d="M0 30 10 2h8L8 30zm12 0L22 2h8L20 30zm12 0 8-22 8 22h-8l-1-5-2 5z"/></svg>
-          {agencyName}
+          <Brand/>
         </Link>
         <nav aria-label="Main" id="public-nav" data-open={open}>
           {pages.map(([href,text])=><Link key={href} href={href} onClick={()=>setOpen(false)} aria-current={path===href?"page":undefined}>{text}</Link>)}
