@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { requireAdmin } from "@/lib/auth";
+import { checkAccess } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { menuCategorySchema } from "@/lib/validators";
 import { revalidatePublicSite } from "@/lib/revalidate";
@@ -8,8 +8,8 @@ export async function PUT(
   request: Request,
   context: { params: Promise<{ id: string }> }
 ) {
-  const admin = await requireAdmin();
-  if (!admin) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const denied = await checkAccess("menu");
+  if (denied) return denied;
 
   const { id } = await context.params;
   const body = await request.json().catch(() => null);
@@ -33,8 +33,8 @@ export async function DELETE(
   _request: Request,
   context: { params: Promise<{ id: string }> }
 ) {
-  const admin = await requireAdmin();
-  if (!admin) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const denied = await checkAccess("menu");
+  if (denied) return denied;
 
   const { id } = await context.params;
   try {

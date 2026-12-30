@@ -11,7 +11,7 @@ const statusStyle: Record<string, string> = {
   ARCHIVED: "border-zinc-500/30 bg-zinc-500/10 text-zinc-400",
 };
 
-export function InquiriesManager({ initialInquiries }: { initialInquiries: Inquiry[] }) {
+export function InquiriesManager({ initialInquiries, canDelete }: { canDelete: boolean; initialInquiries: Inquiry[] }) {
   const [inquiries, setInquiries] = useState<Inquiry[]>(initialInquiries);
   const [filter, setFilter] = useState<string>("ALL");
 
@@ -111,14 +111,14 @@ export function InquiriesManager({ initialInquiries }: { initialInquiries: Inqui
                     <option value="REPLIED" className="bg-[#12141a]">REPLIED</option>
                     <option value="ARCHIVED" className="bg-[#12141a]">ARCHIVED</option>
                   </select>
-                  <button
+                  {canDelete && <button
                     type="button"
                     onClick={() => remove(inq.id)}
                     className="rounded-lg p-2 text-zinc-400 hover:bg-red-500/10 hover:text-red-300"
                     title="Delete inquiry"
                   >
                     <Trash2 className="h-4 w-4" />
-                  </button>
+                  </button>}
                 </div>
               </div>
 

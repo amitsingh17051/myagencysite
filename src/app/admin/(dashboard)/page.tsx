@@ -1,3 +1,4 @@
+import { requirePage } from "@/lib/auth";
 import Link from "next/link";
 import { prisma } from "@/lib/db";
 import { ArrowUpRight, FolderKanban, Coffee, Inbox, Wrench } from "lucide-react";
@@ -5,6 +6,7 @@ import { ArrowUpRight, FolderKanban, Coffee, Inbox, Wrench } from "lucide-react"
 export const dynamic = "force-dynamic";
 
 export default async function AdminDashboardPage() {
+  await requirePage("dashboard");
   const [projectCount, publishedCount, menuItemCount, serviceCount, newInquiryCount, recentInquiries] =
     await Promise.all([
       prisma.project.count(),

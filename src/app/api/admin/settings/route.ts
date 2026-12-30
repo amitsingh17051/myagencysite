@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { requireAdmin } from "@/lib/auth";
+import { checkAccess } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { siteSettingsSchema } from "@/lib/validators";
 import { revalidatePublicSite } from "@/lib/revalidate";
@@ -8,16 +8,16 @@ import { DEFAULT_SETTINGS } from "@/lib/data";
 export const dynamic = "force-dynamic";
 
 export async function GET() {
-  const admin = await requireAdmin();
-  if (!admin) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const denied = await checkAccess("settings");
+  if (denied) return denied;
 
   const settings = await prisma.siteSettings.findUnique({ where: { id: 1 } });
   return NextResponse.json({ settings: settings ?? DEFAULT_SETTINGS });
 }
 
 export async function PUT(request: Request) {
-  const admin = await requireAdmin();
-  if (!admin) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const denied = await checkAccess("settings");
+  if (denied) return denied;
 
   const body = await request.json().catch(() => null);
   const parsed = siteSettingsSchema.safeParse(body);

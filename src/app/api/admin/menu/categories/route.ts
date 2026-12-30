@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { requireAdmin } from "@/lib/auth";
+import { checkAccess } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { menuCategorySchema } from "@/lib/validators";
 import { revalidatePublicSite } from "@/lib/revalidate";
@@ -7,8 +7,8 @@ import { revalidatePublicSite } from "@/lib/revalidate";
 export const dynamic = "force-dynamic";
 
 export async function GET() {
-  const admin = await requireAdmin();
-  if (!admin) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const denied = await checkAccess("menu");
+  if (denied) return denied;
 
   const categories = await prisma.menuCategory.findMany({
     orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }],
@@ -18,8 +18,8 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
-  const admin = await requireAdmin();
-  if (!admin) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const denied = await checkAccess("menu");
+  if (denied) return denied;
 
   const body = await request.json().catch(() => null);
   const parsed = menuCategorySchema.safeParse(body);

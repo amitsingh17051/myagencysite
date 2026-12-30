@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { requireAdmin } from "@/lib/auth";
+import { checkAccess } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { projectSchema } from "@/lib/validators";
 import { revalidatePublicSite } from "@/lib/revalidate";
@@ -7,8 +7,8 @@ import { revalidatePublicSite } from "@/lib/revalidate";
 export const dynamic = "force-dynamic";
 
 export async function GET() {
-  const admin = await requireAdmin();
-  if (!admin) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const denied = await checkAccess("projects");
+  if (denied) return denied;
 
   const projects = await prisma.project.findMany({
     orderBy: [{ sortOrder: "asc" }, { createdAt: "desc" }],
@@ -17,8 +17,8 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
-  const admin = await requireAdmin();
-  if (!admin) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const denied = await checkAccess("projects");
+  if (denied) return denied;
 
   const body = await request.json().catch(() => null);
   const parsed = projectSchema.safeParse(body);

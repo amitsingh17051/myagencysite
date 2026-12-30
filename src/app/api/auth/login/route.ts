@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
+import { effectiveRole } from "@/lib/assignments";
 import { createSession, verifyPassword } from "@/lib/auth";
 import { loginSchema } from "@/lib/validators";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
@@ -34,7 +35,8 @@ export async function POST(request: Request) {
   }
 
   const valid = await verifyPassword(parsed.data.password, user.passwordHash);
-  if (!valid) {
+  const role = effectiveRole(user.id, user.role);
+  if (!valid || !role) {
     return NextResponse.json({ error: "Invalid email or password." }, { status: 401 });
   }
 
@@ -47,6 +49,6 @@ export async function POST(request: Request) {
 
   return NextResponse.json({
     ok: true,
-    user: { id: user.id, email: user.email, name: user.name, role: user.role },
+    user: { id: user.id, email: user.email, name: user.name, role },
   });
 }

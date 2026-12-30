@@ -1,3 +1,7 @@
+import { redirect } from "next/navigation";
+import { NextResponse } from "next/server";
+import { effectiveRole } from "./assignments";
+import { can, home, type Area } from "./permissions";
 import crypto from "crypto";
 import bcrypt from "bcryptjs";
 import { cookies } from "next/headers";
@@ -96,13 +100,20 @@ export async function getSessionUser() {
     return null;
   }
 
-  return session.user;
+  const role = effectiveRole(session.user.id, session.user.role);
+  return role ? { ...session.user, role } : null;
 }
 
-export async function requireAdmin() {
+export async function requirePage(area: Area) {
   const user = await getSessionUser();
-  if (!user || user.role !== "ADMIN") {
-    return null;
-  }
+  if (!user) redirect("/admin/login");
+  if (!can(user.role, area)) redirect(home(user.role));
   return user;
+}
+
+export async function checkAccess(area: Area) {
+  const user = await getSessionUser();
+  if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (!can(user.role, area)) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  return null;
 }

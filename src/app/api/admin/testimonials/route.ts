@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { requireAdmin } from "@/lib/auth";
+import { checkAccess } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { testimonialSchema } from "@/lib/validators";
 import { revalidatePublicSite } from "@/lib/revalidate";
@@ -7,8 +7,8 @@ import { revalidatePublicSite } from "@/lib/revalidate";
 export const dynamic = "force-dynamic";
 
 export async function GET() {
-  const admin = await requireAdmin();
-  if (!admin) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const denied = await checkAccess("testimonials");
+  if (denied) return denied;
 
   const testimonials = await prisma.testimonial.findMany({
     orderBy: [{ sortOrder: "asc" }, { createdAt: "desc" }],
@@ -17,8 +17,8 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
-  const admin = await requireAdmin();
-  if (!admin) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const denied = await checkAccess("testimonials");
+  if (denied) return denied;
 
   const body = await request.json().catch(() => null);
   const parsed = testimonialSchema.safeParse(body);
