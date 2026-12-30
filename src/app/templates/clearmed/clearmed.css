@@ -1,0 +1,68 @@
+.clearmed {
+ color-scheme: light;
+ --font-hand:var(--font-caveat), cursive;
+ font-family:var(--font-plus-jakarta),sans-serif;
+ --cm-brand:#2f5af6;
+ --cm-dark:color-mix(in srgb,var(--cm-brand) 80%,black);
+ --cm-tint:color-mix(in srgb,var(--cm-brand) 7%,white);
+}
+.clearmed button{cursor:pointer}
+.clearmed .page-container {
+  width: 100%;
+  max-width: 1360px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .clearmed .page-container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .clearmed .page-container {
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
+}
+
+.clearmed .subtle-card {
+  background: #ffffff;
+  border: 1px solid #e3ecf8;
+  border-radius: 20px;
+  box-shadow: 0 2px 12px rgba(31, 66, 135, 0.04);
+  transition:
+    transform 0.22s ease,
+    border-color 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+.clearmed .subtle-card:hover {
+  transform: translateY(-2px);
+  border-color: #bfd4f8;
+  box-shadow: 0 14px 32px -12px rgba(47, 90, 246, 0.14);
+}
+
+.clearmed .gradient-heading {
+  background: linear-gradient(90deg, var(--cm-brand) 0%, color-mix(in srgb,var(--cm-brand) 78%,white) 55%, color-mix(in srgb,var(--cm-brand) 55%,white) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.clearmed .hand-note {
+  font-family: var(--font-hand);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .clearmed .subtle-card {
+    transition: none;
+  }
+}

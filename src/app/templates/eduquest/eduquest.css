@@ -1,0 +1,79 @@
+.eduquest {
+ color-scheme: light;
+ font-family:var(--font-plus-jakarta),sans-serif;
+ --edu-accent:#f58220;
+ --edu-navy:#1a2151;
+ --edu-deep:color-mix(in srgb,var(--edu-navy) 76%,black);
+ --edu-hover:color-mix(in srgb,var(--edu-accent) 85%,black);
+ --edu-soft:color-mix(in srgb,var(--edu-navy) 6%,white);
+ --edu-tint:color-mix(in srgb,var(--edu-accent) 9%,white);
+}
+.eduquest button{cursor:pointer}
+.edu-shell {
+  width: 100%;
+  max-width: 1320px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .edu-shell {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .edu-shell {
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+}
+
+@keyframes edu-slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.eduquest .spin-slow {
+  animation: edu-slow-spin 18s linear infinite;
+}
+
+@keyframes edu-pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+.eduquest .play-ring::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: color-mix(in srgb,var(--edu-accent) 45%,transparent);
+  animation: edu-pulse-ring 1.8s ease-out infinite;
+  z-index: -1;
+}
+
+.eduquest .dot-grid {
+  background-image: radial-gradient(#a5b0e8 1.5px, transparent 1.5px);
+  background-size: 12px 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eduquest .spin-slow,
+  .eduquest .play-ring::after {
+    animation: none;
+  }
+}

@@ -6,7 +6,15 @@ export function middleware(request: NextRequest) {
 
   // Security headers applied across all responses
   response.headers.set("X-Content-Type-Options", "nosniff");
-  response.headers.set("X-Frame-Options", "DENY");
+  // Only the public template previews may appear in our own gallery.
+  const hospital = /^\/templates\/clearmed(?:\/(?:departments|doctors|portal|resources|services))?$/.test(pathname);
+  const academy = /^\/templates\/eduquest(?:\/(?:about|courses|events|instructors|blog|contact))?$/.test(pathname);
+  const store = /^\/templates\/wellora(?:\/(?:about|contact|help|shop|orders|favourites|privacy|terms|returns|delivery))?$/.test(pathname);
+  const preview = store || academy || hospital || pathname === "/templates/havenly" || pathname === "/templates/pharmacy";
+  response.headers.set("X-Frame-Options", preview ? "SAMEORIGIN" : "DENY");
+  if (store || academy || hospital || pathname === "/templates/havenly") {
+    response.headers.set("Content-Security-Policy", "frame-ancestors 'self'");
+  }
   response.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
   response.headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
   response.headers.set("X-DNS-Prefetch-Control", "on");

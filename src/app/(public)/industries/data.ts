@@ -15,8 +15,8 @@ export const industries = [
     answer:"No. This is a sample storefront. Real orders, prescription review, payments and delivery require a separate setup."
   },
   {
-    slug:"healthcare", name:"Healthcare", icon:Stethoscope,
-    title:"Clinic websites and appointment booking",
+    slug:"healthcare", name:"Hospitals & clinics", icon:Stethoscope,
+    title:"ClearMed hospital website and appointment booking",
     lead:"Patients call to ask about timings while your reception team is checking people in. Give visitors a way to find the right doctor and request a visit online.",
     starter:"Doctor profiles, clinic hours, directions and a callback form for general enquiries.",
     steps:[

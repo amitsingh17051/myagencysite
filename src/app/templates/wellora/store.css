@@ -1,0 +1,261 @@
+.wellora{color-scheme:light}
+.wellora{--brand:#01453e;--accent:#ffda77;--on:white;--btn:#102321;--ink:color-mix(in srgb,var(--brand) 65%,#071616);--paper:color-mix(in srgb,var(--brand) 5%,white)}
+
+.wellora *{box-sizing:border-box}
+.wellora{margin:auto;max-width:1360px;color:var(--ink);font:15px/1.45 var(--font-store),Arial,sans-serif;background:white}
+.wellora button,.wellora input{font:inherit;color:inherit}
+.wellora button,.wellora a{cursor:pointer;transition:background .2s,transform .2s}
+.wellora button{background:none;border:0;padding:0}
+.wellora button:hover{transform:translateY(-2px)}
+.wellora a{color:inherit;text-decoration:none}
+.wellora a:hover{text-decoration:underline}
+.wellora h1,.wellora h2,.wellora h3,.wellora p{margin:0}
+.wellora h1,.wellora h2{line-height:1.08;letter-spacing:-.045em}
+.wellora h2{font-size:clamp(26px,3.5vw,44px)}
+.wellora h3{font-size:17px;line-height:1.2}
+.wellora small{font-size:12px}
+
+.wellora .band,.wellora header,.wellora footer,.wellora details[open],.wellora .tinted{background:var(--brand);color:var(--on)}
+.wellora .band{text-align:center;font-size:12px;padding:8px;background:color-mix(in srgb,var(--brand) 94%,var(--on))}
+.wellora header,.wellora footer,.wellora .row,.wellora .between,.wellora .tools{display:flex;align-items:center;gap:14px}
+.wellora header,.wellora footer,.wellora .between{justify-content:space-between}
+.wellora header{padding:18px 3%;border-radius:0 0 24px 24px}
+.wellora .logo{font-size:25px;font-weight:750;letter-spacing:-1px}
+.wellora .logo b{color:var(--accent)}
+.wellora #search{display:flex;align-items:center;flex:1;max-width:510px;background:white;border-radius:40px;padding:0 16px;color:#123632}
+.wellora input{width:0;flex:1;border:0;background:transparent;padding:12px 0;font-size:14px}
+.wellora svg{width:20px;height:20px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.wellora .circle{width:40px;height:40px;border-radius:100%;border:1px solid;position:relative}
+.wellora .count{position:absolute;top:-6px;right:-5px;background:var(--accent);color:var(--btn);border-radius:30px;min-width:18px;font-size:12px;font-weight:bold}
+
+.wellora main{padding:0 3%}
+.wellora nav{display:flex;gap:8px;overflow:auto;padding:14px 0;scrollbar-width:thin}
+.wellora nav button,.wellora nav a,.wellora .pill,.wellora .add{border-radius:40px;padding:10px 17px;white-space:nowrap;font-size:14px;font-weight:600;text-align:center}
+.wellora nav>*{background:var(--paper);flex:auto}
+.wellora nav button:hover,.wellora .add:hover,.wellora .active{background:var(--brand);color:var(--on)}
+.wellora .pill{display:inline-block;background:var(--accent);color:var(--btn);padding:13px 28px}
+
+
+.wellora .hero{border-radius:26px;overflow:hidden;display:grid;grid-template-columns:46% 54%;isolation:isolate}
+
+.wellora .copy{padding:12% 0 12% 10%;align-self:center;z-index:1}
+
+.wellora .copy small{display:block;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--accent);margin-bottom:20px}
+
+.wellora .hero h1{font-size:clamp(32px,5.4vw,74px);font-weight:550;line-height:1.02}
+
+.wellora .hero p{max-width:340px;margin:24px 0;font-size:clamp(14px,1.5vw,19px)}
+
+.wellora .portrait{position:relative;margin-left:-14%}
+
+.wellora .portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% top;mask-image:linear-gradient(90deg,transparent,black 36%)}
+
+.wellora .cats{margin:20px 0 42px;display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+
+.wellora .cats button{display:grid;place-items:center;gap:10px;padding:16px 0;font-weight:bold;border-radius:16px;background:var(--paper);font-size:clamp(12px,1.5vw,17px)}
+
+.wellora .cats img{height:clamp(64px,8vw,104px);width:95%;object-fit:contain;mix-blend-mode:multiply}
+
+.wellora .cats button[aria-pressed=true]{outline:2px solid var(--brand)}
+
+.wellora .grid,.wellora .steps{display:grid;gap:16px;grid-template-columns:repeat(4,minmax(0,1fr));row-gap:34px}
+
+.wellora .product{background:#faf7f4;margin-bottom:16px;border-radius:20px;padding:13%}
+
+.wellora .product img{aspect-ratio:1;width:100%;object-fit:contain;mix-blend-mode:multiply;display:block;transition:transform .3s}
+
+.wellora .item:hover img{transform:scale(1.055)}
+
+.wellora .between{flex-wrap:wrap;margin-bottom:23px}
+.wellora .between button{text-decoration:underline}
+.wellora .item{position:relative}
+.wellora .fav{position:absolute;right:9px;top:10px;background:white;border-radius:50%;width:34px;height:34px}
+.wellora .fav[aria-pressed=true] svg{fill:#cf4564;stroke:#cf4564}
+.wellora .badge{position:absolute;top:13px;left:10px;background:#ffd6c8;color:#34211a;border-radius:25px;font-size:11px;font-weight:bold;padding:4px 8px}
+.wellora .item h3{margin:6px 0}
+.wellora .item small{display:block;opacity:.8}
+.wellora .add{border:1px solid;padding:7px 16px;margin-top:10px;font-size:13px}
+.wellora #shop{scroll-margin-top:20px}
+
+.wellora .spot{background:var(--brand);color:white;border-radius:22px;margin:55px 0;padding:4%;display:flex;align-items:center;gap:24px;justify-content:space-between;flex-wrap:wrap}
+
+.wellora .spot small{display:block;margin-bottom:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+
+.wellora .steps{grid-template-columns:repeat(3,1fr);margin:24px 0 56px}
+
+.wellora .steps article{padding:26px;background:var(--paper);border-radius:20px}
+
+.wellora .steps strong{display:inline-grid;place-items:center;background:var(--accent);color:var(--btn);width:38px;height:38px;border-radius:50%}
+
+.wellora .steps h3{margin:20px 0 10px}
+
+.wellora section#faq{background:var(--paper);border-radius:22px}
+
+.wellora .steps p,.wellora details p{font-size:14px}
+.wellora #faq{text-align:center;padding:5%}
+.wellora details{max-width:760px;margin:10px auto;text-align:left;background:white;padding:18px;border-radius:14px}
+.wellora summary{cursor:pointer;font-weight:600}
+.wellora details p{margin-top:10px}
+.wellora footer{border-radius:22px 22px 0 0;margin-top:36px;padding:4%;flex-wrap:wrap}
+
+.wellora dialog{border:0;border-radius:22px;color:var(--ink);width:min(430px,92vw);padding:24px}
+.wellora dialog::backdrop{background:#0b232891}
+.wellora dialog .row{padding:14px 0;border-bottom:1px solid #ddd}
+.wellora dialog .row strong{flex:1}
+.wellora dialog .row button{font-size:21px;width:30px;background:var(--paper);border-radius:50%}
+.wellora dialog p{margin:20px 0}
+
+
+@media(max-width:850px){.wellora .location{display:none}
+.wellora .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+@media(max-width:680px){
+.wellora header{flex-wrap:wrap;gap:10px}
+.wellora #search{flex-basis:100%;order:3;max-width:none}
+.wellora .tools{gap:10px}
+
+.wellora .hero{display:flex;flex-direction:column-reverse}
+.wellora .hero h1{font-size:clamp(34px,9vw,48px)}
+
+.wellora .copy{padding:0 7% 7%;width:100%;margin-top:-24px}
+.wellora .hero p{margin:14px 0}
+.wellora .copy small{margin-bottom:12px}
+
+.wellora .portrait{aspect-ratio:2.1;width:100%;margin:0}
+.wellora .portrait img{mask-image:linear-gradient(black 55%,transparent)}
+
+.wellora .cats{grid-template-columns:repeat(3,1fr);margin-bottom:28px;gap:8px}
+.wellora .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 10px}
+
+.wellora .item h3{font-size:15px}
+.wellora .badge{font-size:10px;top:6px;left:5px}
+.wellora .fav{right:5px;top:5px;width:28px;height:28px}
+
+.wellora .spot{padding:25px}
+.wellora .steps{grid-template-columns:1fr;gap:10px}
+.wellora .steps article{padding:18px}
+.wellora .steps h3{margin:8px 0}
+
+.wellora .between{gap:8px}
+.wellora .logo{font-size:23px}
+.wellora footer{flex-direction:column;padding:28px}
+.wellora .circle{width:36px;height:36px}
+}
+
+.wellora{min-height:100vh;display:flex;flex-direction:column}
+.wellora main{flex:1}
+.wellora h2,.wellora h3,.wellora strong,.wellora summary{font-weight:700}
+.wellora .circle,.wellora .fav{display:inline-grid;place-items:center;flex-shrink:0}
+.wellora .circle select{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}
+.wellora .circle:focus-within{outline:2px solid var(--accent)}
+.wellora .cats a{display:grid;place-items:center;gap:10px;padding:16px 0;font-weight:700;border-radius:16px;background:var(--paper);font-size:clamp(12px,1.45vw,17px)}
+.wellora .cats a[aria-current]{outline:2px solid}
+.wellora dialog{margin:auto;max-height:90vh}
+.wellora dialog .row button{display:grid;place-items:center;height:30px}
+.wellora .preset{display:flex;align-items:center;gap:8px;border:1px solid #d4dde4;background:#fff;border-radius:40px;padding:8px 14px;font-weight:600;font-size:14px}
+.wellora .preset[aria-pressed=true]{border-color:#153c57;box-shadow:0 0 0 1px #153c57}
+@media(max-width:680px){.wellora .tools{gap:6px}.wellora .circle{width:33px;height:33px}.wellora .logo{font-size:20px}.wellora .cats a{padding:10px 0}}
+
+/* Edge-to-edge storefront */
+.wellora{--gutter:clamp(18px,5vw,128px)}
+.wellora{max-width:none;margin:0;width:100%}
+.wellora main{padding:36px var(--gutter) 0}
+.wellora .band,.wellora header,.wellora .store-nav,.wellora footer{border-radius:0;padding-inline:var(--gutter)}
+.wellora .band,.wellora .band div,.wellora .band a,.wellora .band span,.wellora .store-nav button,.wellora footer span{display:flex;align-items:center;gap:9px}
+.wellora .band{justify-content:space-between;font-weight:600;background:color-mix(in srgb,var(--brand) 85%,white)}
+.wellora .band div{gap:28px}
+.wellora .band svg,.wellora footer svg{width:16px;height:16px}
+.wellora header{gap:4%;padding-block:22px}
+.wellora .logo{font-size:30px;letter-spacing:-1.5px}
+.wellora #search{max-width:790px;padding:2px 20px}
+.wellora .tools{gap:14px}
+.wellora .circle{border-color:#ffffff65;width:44px;height:44px}
+.wellora .circle:hover{background:#ffffff20}
+.wellora .store-nav{position:relative;z-index:5;justify-content:space-between;align-items:center;overflow:visible;padding-block:0;gap:10px;border-bottom:1px solid #0001}
+.wellora .store-nav>*{flex:none;background:none}
+.wellora .store-nav a,.wellora .store-nav button{padding:19px 0;font-size:14px;font-weight:650;border-radius:0}
+.wellora .store-nav button:hover{background:none;color:var(--ink)}
+.wellora .store-nav a:hover,.wellora .store-nav button:hover{text-decoration:underline;text-underline-offset:6px}
+.wellora .store-nav a[href*="budget"]{background:var(--accent);color:var(--btn);padding:7px 17px;border-radius:24px}
+.wellora .burger,.wellora .mobile-order{display:none}
+.wellora .department{position:relative}
+.wellora .drop{display:grid;position:absolute;left:0;top:100%;min-width:235px;background:white;box-shadow:0 12px 32px #001b2326;padding:10px;border-radius:0 0 16px 16px}
+.wellora .drop a{padding:12px 15px;text-align:left}
+.wellora .drop a:hover{background:var(--paper)}
+.wellora .hero{margin:-36px calc(-1 * var(--gutter)) 0;border-radius:0;min-height:clamp(410px,37vw,700px);grid-template-columns:47% 53%}
+.wellora .copy{padding:clamp(54px,5vw,120px) 0 clamp(54px,5vw,120px) var(--gutter)}
+.wellora .hero h1{font-size:clamp(42px,5.1vw,102px);font-weight:650;line-height:1.06}
+.wellora .hero p{max-width:36ch;line-height:1.6}
+.wellora .hero .pill{padding:15px 30px}
+.wellora .portrait{margin-left:-8%}
+.wellora .portrait img{object-position:50% 25%;mask-image:linear-gradient(to right,transparent,black 30%)}
+.wellora .category-title{margin:46px 0 22px}
+.wellora .category-title h2{font-size:clamp(25px,2.5vw,44px)}
+.wellora .category-title a{font-weight:600;font-size:14px}
+.wellora .cats{gap:1.2vw}
+.wellora .cats a{padding:20px 0}
+.wellora .cats img,.wellora .product img{mask-image:radial-gradient(ellipse 68% 68%,black 62%,transparent 100%)}
+.wellora footer{display:block;text-align:left;background:var(--brand);margin-top:70px;padding-block:60px 24px}
+.wellora .footgrid{display:grid;grid-template-columns:1.6fr 1fr 1.1fr 1.2fr;gap:4vw}
+.wellora .footgrid section{display:flex;flex-direction:column;align-items:flex-start;gap:13px;font-size:14px}
+.wellora .footgrid p{max-width:32ch;line-height:1.8;opacity:.84}
+.wellora .footgrid h3{color:var(--accent);margin-bottom:9px}
+.wellora .footgrid .pill{margin-top:8px}
+.wellora .footgrid small{opacity:.78}
+.wellora .legal{margin-top:44px;border-top:1px solid #ffffff42;padding-top:22px;display:flex;align-items:center;gap:28px;font-size:13px;flex-wrap:wrap}
+.wellora .legal span{margin-right:auto}
+.wellora .information{display:grid;grid-template-columns:1.6fr 1fr;gap:8vw;align-items:start;padding-block:3vw}
+.wellora .information h1{font-size:clamp(40px,5vw,84px);font-weight:700;margin:24px 0 12px}
+.wellora .information p{line-height:1.8;margin:10px 0}
+.wellora .information section{border-top:1px solid #0002;margin-top:24px;padding-top:24px}
+.wellora .information aside,.wellora .information details:not([open]){background:var(--paper)}
+.wellora .information aside{border-radius:24px;overflow:hidden;padding-bottom:20px}
+.wellora .information aside a,.wellora .information aside h3{display:block;padding:10px 28px}
+.wellora .information aside h3{margin-top:12px}
+.wellora .information .pill{margin-top:20px}
+@media(max-width:1120px){
+.wellora .store-nav a,.wellora .store-nav button{font-size:12px}
+.wellora .footgrid{grid-template-columns:1.3fr 1fr 1fr 1.3fr;gap:2vw}
+}
+@media(max-width:960px){
+.wellora .burger,.wellora .mobile-order{display:block}
+.wellora .store-nav{display:none}
+.wellora .store-nav.expanded{display:grid;grid-template-columns:1fr 1fr;gap:0;padding-block:14px}
+.wellora .department{grid-column:1/-1}
+.wellora .drop{position:static;box-shadow:none;grid-template-columns:1fr 1fr;background:var(--paper)}
+.wellora .store-nav a,.wellora .store-nav button{font-size:14px;text-align:left;padding:12px 0}
+.wellora .store-nav a[href*="budget"]{background:none;padding:12px 0;color:inherit}
+.wellora .footgrid{grid-template-columns:1fr 1fr;gap:34px}
+.wellora header{gap:14px}
+.wellora .tools{gap:8px}
+.wellora .circle{height:36px;width:36px}
+.wellora .logo{font-size:24px}
+.wellora .information{grid-template-columns:1fr}
+}
+@media(max-width:680px){
+.wellora .band{justify-content:center;font-size:11px}
+.wellora .band div{display:none}
+.wellora header{padding-block:14px;gap:10px}
+.wellora header .logo{margin-right:auto;font-size:22px}
+.wellora .tools{gap:6px}
+.wellora .circle{height:32px;width:32px}
+.wellora .tools svg{width:17px;height:17px}
+.wellora #search{padding:0 15px}
+.wellora .hero{min-height:0}
+.wellora .portrait{margin:0;aspect-ratio:2}
+.wellora .portrait img{mask-image:linear-gradient(black 55%,transparent)}
+.wellora .hero .copy{padding:0 var(--gutter) 34px;margin-top:-18px}
+.wellora .hero h1{font-size:clamp(36px,9.5vw,56px)}
+.wellora .hero p{font-size:14px}
+.wellora .category-title{margin:28px 0 15px}
+.wellora .category-title a{font-size:12px}
+.wellora .cats{gap:8px}
+.wellora .cats a{padding:12px 0}
+.wellora footer{padding-block:35px 20px}
+.wellora .footgrid{column-gap:14px}
+.wellora .footgrid section{font-size:13px}
+.wellora .footgrid section:first-child,.wellora .footgrid section:last-child{grid-column:1/-1}
+.wellora .legal{gap:14px;font-size:12px}
+.wellora .legal span{width:100%}
+}
