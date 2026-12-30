@@ -1,6 +1,19 @@
-import {Stethoscope,Building2,GraduationCap,Utensils,ShoppingBag,Truck} from "lucide-react";
+import {Pill,Stethoscope,Building2,GraduationCap,Utensils,ShoppingBag,Truck} from "lucide-react";
 
 export const industries = [
+  {
+    slug:"pharmacy", name:"Pharmacy", icon:Pill,
+    title:"Online pharmacy and wellness storefront",
+    lead:"Show customers what’s on your shelves. Let them browse everyday essentials, save favourites and prepare a basket for pickup.",
+    starter:"A searchable catalogue, product categories, favourites and a demo basket in your store colours.",
+    steps:[
+      ["Browse products","Search the catalogue or pick a category to narrow the selection."],
+      ["Build a basket","Save favourites and adjust quantities before reviewing the total."],
+      ["Arrange pickup","Connect your inventory and order system to confirm pickup or local delivery."]
+    ],
+    question:"Can customers order medicines through this demo?",
+    answer:"No. This is a sample storefront. Real orders, prescription review, payments and delivery require a separate setup."
+  },
   {
     slug:"healthcare", name:"Healthcare", icon:Stethoscope,
     title:"Clinic websites and appointment booking",

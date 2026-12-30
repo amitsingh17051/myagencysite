@@ -55,7 +55,7 @@ export default async function ServicesPage() {
 
       <section id="industries" className="scroll-mt-36 pt-14">
         <h2 className="font-display text-4xl sm:text-5xl">Industries we serve</h2>
-        <p className="mt-3 text-muted">Explore 12 free website templates across six industries. Preview and download any design as editable HTML.</p>
+        <p className="mt-3 text-muted">Explore 13 free website templates across seven industries. Preview and download any design as editable HTML.</p>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {industries.map(({name, slug, icon: Icon, title, steps}) => (
             <article key={slug} className="card-surface rounded-2xl p-6">
@@ -65,7 +65,7 @@ export default async function ServicesPage() {
               <p className="mt-2 text-sm text-gold-soft">{title}</p>
               <p className="mt-4 border-t border-white/10 pt-4 text-sm leading-6 text-muted">{steps.map(step => step[0]).join(" → ")}</p>
             </Link>
-            <Link href={"/industries/" + slug + "#templates"} className="mt-4 inline-flex text-sm text-gold-soft hover:underline">View 2 templates →</Link>
+            <Link href={"/industries/" + slug + "#templates"} className="mt-4 inline-flex text-sm text-gold-soft hover:underline">{slug==="pharmacy" ? "Preview & change colours →" : "View 2 templates →"}</Link>
             </article>
           ))}
         </div>
