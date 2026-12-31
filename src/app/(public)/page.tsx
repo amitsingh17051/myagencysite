@@ -53,7 +53,7 @@ export default async function HomePage(){
     </div>
     <section className="mts-wrap mts-split">
       <div><p className="mts-label">Industries</p><h2>Start with <em>your business.</em></h2>
-      <p className="mts-body">Explore twelve editable designs, from clinic appointment pages to restaurant menus. Download a template or ask us to build a custom version.</p></div>
+      <p className="mts-body">Preview designs for everything from clinic appointment pages to restaurant menus. Choose a layout and ask us to tailor it to your business.</p></div>
       <div>{industries.map((item,i)=><details key={item.slug} name="industries" open={i===0}>
         <summary>{item.name}<Plus size={20}/></summary><p>{item.title}</p>
         <Link className="mts-more" href={"/industries/"+item.slug}>View solutions and templates <ArrowRight size={16}/></Link>
@@ -95,7 +95,7 @@ export default async function HomePage(){
         ["What does ₹5,000 cover?","A starter website with up to five responsive pages and a contact form. Hosting, domains, third-party services and applicable taxes are separate. We quote custom features after reviewing your needs."],
         ["Can you improve an existing website?","Yes. Send the link and tell us where visitors get stuck. We can review the design, load times and enquiry flow before proposing changes."],
         ["How soon can we launch?","Allow roughly three to four weeks for a starter website once the scope is agreed. Content preparation, integrations and reviews can change the schedule."],
-        ["Can I try a design first?","Each industry page includes two downloadable templates. You can open them offline and compare the layouts before commissioning a build."],
+        ["Can I try a design first?","Yes. Open an industry page to explore a live preview and see how the design looks on desktop and mobile."],
         ["What happens after launch?","At handover we walk you through routine updates and agree who handles monitoring, backups and maintenance. Ongoing support can be scoped separately."]
       ].map(([q,a],i)=><details key={q} name="agency-faq" open={i===0}><summary>{q}<Plus size={19}/></summary><p>{a}</p></details>)}</div>
     </section>

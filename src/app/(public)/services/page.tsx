@@ -55,7 +55,7 @@ export default async function ServicesPage() {
 
       <section id="industries" className="scroll-mt-36 pt-14">
         <h2 className="font-display text-4xl sm:text-5xl">Industries we serve</h2>
-        <p className="mt-3 text-muted">Explore 16 website templates across seven industries. Preview interactive designs and download editable HTML starters.</p>
+        <p className="mt-3 text-muted">Explore 16 website templates across seven industries. Compare layouts and try the interactive previews.</p>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {industries.map(({name, slug, icon: Icon, title, steps}) => (
             <article key={slug} className="card-surface rounded-2xl p-6">

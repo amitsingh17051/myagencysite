@@ -10,6 +10,5 @@ export function GET(request: Request) {
     "Content-Security-Policy":"default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; frame-ancestors 'self'; base-uri 'none'; form-action 'none'",
     "X-Robots-Tag":"noindex",
   });
-  if (params.get("download")==="1") headers.set("Content-Disposition", 'attachment; filename="pharmacy-'+theme+'.html"');
   return new Response(pharmacy(theme), {headers});
 }
