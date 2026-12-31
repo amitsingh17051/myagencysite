@@ -1,7 +1,11 @@
 import type { SiteSettings } from "@prisma/client";
 
 export function getBaseUrl(): string {
-  const raw = process.env.SITE_URL || "http://localhost:3000";
+  const raw = process.env.SITE_URL || (process.env.NODE_ENV === "production"
+    ? "https://metrotechseva.com" : "http://localhost:3000");
+  if (/^(www[.])?metrotechseva[.]com$/i.test(new URL(raw).hostname)) {
+    return "https://metrotechseva.com";
+  }
   return raw.replace(/\/+$/, "");
 }
 
@@ -16,7 +20,7 @@ export function buildOrganizationJsonLd(settings: SiteSettings) {
 
   return {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
+    "@type": "Organization",
     name: settings.agencyName,
     description: settings.seoDescription,
     url: baseUrl,
@@ -28,8 +32,9 @@ export function buildOrganizationJsonLd(settings: SiteSettings) {
       addressLocality: settings.city,
       addressCountry: "IN",
     },
+    "@id": baseUrl + "/#organization",
     areaServed: "Worldwide",
-    serviceType: [
+    knowsAbout: [
       "Web Development",
       "Mobile App Development",
       "AWS & Docker Deployment",
@@ -56,7 +61,12 @@ export function buildCafeJsonLd(settings: SiteSettings) {
       addressLocality: settings.city,
       addressCountry: "IN",
     },
-    openingHours: `Mo-Su ${settings.cafeHoursOpen}-${settings.cafeHoursClose}`,
+    openingHoursSpecification: {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      opens: settings.cafeHoursOpen,
+      closes: settings.cafeHoursClose,
+    },
     hasMap: settings.mapUrl || undefined,
   };
 }

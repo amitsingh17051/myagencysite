@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/pageMetadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -18,15 +19,11 @@ export async function generateMetadata({
   const project = await getProjectBySlug(slug);
   if (!project) return { title: "Project Not Found" };
 
-  return {
+  return pageMetadata(`/work/${project.slug}`, {
     title: project.seoTitle || project.title,
     description: project.seoDescription || project.summary,
-    openGraph: {
-      title: project.seoTitle || project.title,
-      description: project.seoDescription || project.summary,
-      ...(project.coverImage ? { images: [{ url: project.coverImage }] } : {}),
-    },
-  };
+    image: project.coverImage,
+  });
 }
 
 export default async function ProjectDetailPage({
@@ -45,7 +42,7 @@ export default async function ProjectDetailPage({
       <JsonLd
         data={buildBreadcrumbJsonLd([
           { name: "Home", url: `${baseUrl}/` },
-          { name: "Work", url: `${baseUrl}/work` },
+          { name: "Services and work", url: `${baseUrl}/services` },
           { name: project.title, url: `${baseUrl}/work/${project.slug}` },
         ])}
       />

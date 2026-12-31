@@ -2,6 +2,15 @@ import { NextRequest, NextResponse } from "next/server";
 
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  // Redirect only public page reads. Keep API, admin and print traffic untouched.
+  if (request.headers.get("host")?.toLowerCase().split(":")[0] === "www.metrotechseva.com"
+    && ["GET", "HEAD"].includes(request.method)
+    && !/^\/(api|admin|print|_next)(\/|$)/.test(pathname)) {
+    const target = new URL("https://metrotechseva.com");
+    target.pathname = pathname;
+    target.search = request.nextUrl.search;
+    return NextResponse.redirect(target, 308);
+  }
   const response = NextResponse.next();
 
   // Security headers applied across all responses
@@ -23,8 +32,8 @@ export function middleware(request: NextRequest) {
     response.headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
   }
 
-  // Prevent search engines from indexing admin or API routes
-  if (pathname.startsWith("/admin") || pathname.startsWith("/api")) {
+  // Prevent search engines from indexing admin, API or demo routes
+  if (/^\/(admin|api|templates)(\/|$)/.test(pathname)) {
     response.headers.set("X-Robots-Tag", "noindex, nofollow");
   }
 

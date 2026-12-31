@@ -1,5 +1,5 @@
+import { pageMetadata } from "@/lib/pageMetadata";
 import { industryFor } from "../industries/data";
-import type { Metadata } from "next";
 import { Mail, Phone, MapPin, Clock, ArrowUpRight } from "lucide-react";
 import { getSiteSettings, getFaqsByScope } from "@/lib/data";
 import { getWhatsappUrl, safeHref } from "@/lib/format";
@@ -8,10 +8,12 @@ import { FaqAccordion } from "@/components/public/FaqAccordion";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description: "Start a web or mobile project, request a security/SEO audit, or reach our cyber cafe.",
-};
+export function generateMetadata() {
+  return pageMetadata("/contact", {
+    title: "Contact",
+    description: "Start a web or mobile project, request a security/SEO audit, or reach our cyber cafe.",
+  });
+}
 
 export default async function ContactPage({
   searchParams,

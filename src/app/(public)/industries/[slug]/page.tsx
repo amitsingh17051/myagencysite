@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/pageMetadata";
 import { PharmacyGallery } from "../PharmacyGallery";
 import photos from "../photography.json";
 import { TemplateGallery } from "../TemplateGallery";
@@ -11,7 +12,7 @@ type Props={params:Promise<{slug:string}>};
 export async function generateMetadata({params}:Props){
   const item=industryFor((await params).slug);
   if(!item)return {};
-  return {title:item.title,description:item.lead};
+  return pageMetadata(`/industries/${item.slug}`, {title:item.title,description:item.lead});
 }
 
 export default async function Industry({params}:Props){

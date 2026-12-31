@@ -1,9 +1,12 @@
+import { pageMetadata } from "@/lib/pageMetadata";
 import Link from "next/link";
 import { AgencyIntro, NextStep } from "@/components/public/AgencyIntro";
 export const dynamic = "force-dynamic";
 import { getSiteSettings } from "@/lib/data";
 
-export const metadata = { title: "About", description: "Meet the people and the local cyber cafe behind our web, mobile and cloud services." };
+export function generateMetadata() {
+  return pageMetadata("/about", { title: "About", description: "Meet the people and the local cyber cafe behind our web, mobile and cloud services." });
+}
 
 export default async function About() {
   const site = await getSiteSettings();

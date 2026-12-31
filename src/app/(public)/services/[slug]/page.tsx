@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/pageMetadata";
 import Link from "next/link";
 import { AgencyIntro, NextStep } from "@/components/public/AgencyIntro";
 export const dynamic = "force-dynamic";
@@ -16,7 +17,7 @@ const findService = cache(async (slug:string) => {
 
 export async function generateMetadata({params}:Props) {
   const {service} = await findService((await params).slug);
-  return {title:service.title,description:service.shortDesc};
+  return pageMetadata(`/services/${service.slug}`, {title:service.title,description:service.shortDesc});
 }
 
 const briefs: Record<string,string> = {

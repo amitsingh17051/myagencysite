@@ -9,7 +9,8 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: "*",
-        allow: "/",
+        // Allow crawlers to see the login and demo noindex directives.
+        allow: ["/", "/admin/login", "/api/uploads/"],
         disallow: ["/admin", "/api/"],
       },
     ],

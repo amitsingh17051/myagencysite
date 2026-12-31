@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/pageMetadata";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { getServicesByScope, getFaqsByScope, getPublishedProjects } from "@/lib/data";
@@ -8,10 +9,12 @@ import { industries } from "../industries/data";
 
 export const dynamic = "force-dynamic";
 
-export const metadata = {
-  title: "Services, Industries & Work",
-  description: "Explore our web and mobile development, AWS, security and SEO services, six industry solutions and published project case studies.",
-};
+export function generateMetadata() {
+  return pageMetadata("/services", {
+    title: "Services, Industries & Work",
+    description: "Explore our web and mobile development, AWS, security and SEO services, seven industry solutions and published project case studies.",
+  });
+}
 
 export default async function ServicesPage() {
   const [services, projects, faqs] = await Promise.all([

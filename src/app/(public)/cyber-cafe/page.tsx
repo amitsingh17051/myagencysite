@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/pageMetadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Clock, MapPin, Phone, ArrowUpRight, Sparkles } from "lucide-react";
@@ -13,10 +14,10 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSiteSettings();
-  return {
+  return pageMetadata("/cyber-cafe", {
     title: `${settings.cafeName} — Menu, Gaming & Printing Rates`,
     description: settings.cafeTagline,
-  };
+  });
 }
 
 export default async function CyberCafePage() {

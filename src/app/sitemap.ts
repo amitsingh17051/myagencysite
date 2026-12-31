@@ -9,24 +9,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = getBaseUrl();
   const [projects, services] = await Promise.all([getPublishedProjects(), getServicesByScope("AGENCY")]);
 
-  const staticRoutes: MetadataRoute.Sitemap = [
-    { url: `${baseUrl}/`, lastModified: new Date(), changeFrequency: "weekly", priority: 1.0 },
-    { url: `${baseUrl}/cost-calculator`, priority: 0.8 },
-    ...industries.map(i=>({url: `${baseUrl}/industries/${i.slug}`, priority: 0.8})),
-    { url: `${baseUrl}/about`, priority: 0.8 },
-    { url: `${baseUrl}/process`, priority: 0.8 },
-    ...services.map(s => ({url: `${baseUrl}/services/${s.slug}`, lastModified: s.updatedAt, priority: 0.8})),
-    { url: `${baseUrl}/services`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
-    { url: `${baseUrl}/cyber-cafe`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.7 },
-    { url: `${baseUrl}/contact`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
+  // Only publish dates for records with a real modification timestamp.
+  const paths = [
+    "/", "/cost-calculator", "/about", "/process", "/services", "/cyber-cafe", "/contact",
+    ...industries.map(({ slug }) => `/industries/${slug}`),
   ];
-
-  const projectRoutes: MetadataRoute.Sitemap = projects.map((project) => ({
-    url: `${baseUrl}/work/${project.slug}`,
-    lastModified: project.updatedAt,
-    changeFrequency: "monthly",
-    priority: project.featured ? 0.85 : 0.7,
-  }));
-
-  return [...staticRoutes, ...projectRoutes];
+  return [
+    ...paths.map(path => ({ url: baseUrl + path })),
+    ...services.map(service => ({
+      url: `${baseUrl}/services/${service.slug}`,
+      ...(service.updatedAt.getTime() > 0 ? { lastModified: service.updatedAt } : {}),
+    })),
+    ...projects.map(project => ({
+      url: `${baseUrl}/work/${project.slug}`,
+      lastModified: project.updatedAt,
+    })),
+  ];
 }

@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { prisma } from "./db";
 import type { SiteSettings } from "@prisma/client";
 
@@ -37,14 +38,14 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   updatedAt: new Date(),
 };
 
-export async function getSiteSettings(): Promise<SiteSettings> {
+export const getSiteSettings = cache(async (): Promise<SiteSettings> => {
   try {
     const settings = await prisma.siteSettings.findUnique({ where: { id: 1 } });
     return settings ?? DEFAULT_SETTINGS;
   } catch {
     return DEFAULT_SETTINGS;
   }
-}
+});
 
 export async function getPublishedProjects(options?: { featuredOnly?: boolean; limit?: number }) {
   try {

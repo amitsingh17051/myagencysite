@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/pageMetadata";
 import {Walkthrough,TimeExample} from "@/components/public/Walkthrough";
 import {stages} from "./process/stages";
 import Link from "next/link";
@@ -11,6 +12,10 @@ import {industries} from "./industries/data";
 import {designs} from "./industries/templates";
 
 export const dynamic="force-dynamic";
+
+export function generateMetadata() {
+  return pageMetadata("/");
+}
 
 export default async function HomePage(){
   const [services,projects,quotes,settings]=await Promise.all([

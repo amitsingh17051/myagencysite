@@ -33,20 +33,6 @@ export async function generateMetadata(): Promise<Metadata> {
       .split(",")
       .map((k) => k.trim())
       .filter(Boolean),
-    openGraph: {
-      type: "website",
-      locale: "en_IN",
-      url: baseUrl,
-      siteName: settings.agencyName,
-      title: settings.seoTitle,
-      description: settings.seoDescription,
-      ...(settings.ogImageUrl ? { images: [{ url: settings.ogImageUrl }] } : {}),
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: settings.seoTitle,
-      description: settings.seoDescription,
-    },
     robots: {
       index: true,
       follow: true,

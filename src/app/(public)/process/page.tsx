@@ -1,8 +1,11 @@
+import { pageMetadata } from "@/lib/pageMetadata";
 import Link from "next/link";
 import { AgencyIntro, NextStep } from "@/components/public/AgencyIntro";
 export const dynamic = "force-dynamic";
 
-export const metadata = {title:"Our process", description:"What to prepare, review and expect from the first conversation through launch."};
+export function generateMetadata() {
+  return pageMetadata("/process", {title:"Our process", description:"What to prepare, review and expect from the first conversation through launch."});
+}
 import {stages} from "./stages";
 
 export default function Process() {
