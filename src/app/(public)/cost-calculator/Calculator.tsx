@@ -22,7 +22,7 @@ export default function Calculator(){
     <div className="flex flex-wrap items-end justify-between gap-5">
       <div>
         <p className="text-xs font-semibold tracking-[.18em] text-gold uppercase">Project cost calculator</p>
-        <h1 className="font-display mt-3 text-5xl sm:text-6xl">Plan your <em className="text-gold-soft">budget.</em></h1>
+        <h1 className="font-display mt-3 text-5xl sm:text-6xl">Website and app <em className="text-gold-soft">cost calculator</em></h1>
         <p className="mt-3 text-muted">Choose a starting point and see how each feature affects cost and delivery.</p>
       </div>
       <div className="flex rounded-full border border-white/15 p-1">

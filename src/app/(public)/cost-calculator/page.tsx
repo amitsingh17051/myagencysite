@@ -3,8 +3,8 @@ import Calculator from "./Calculator";
 
 export function generateMetadata() {
   return pageMetadata("/cost-calculator", {
-    title: "Project Cost Calculator",
-    description: "Estimate the cost and delivery time of a website, mobile app, SaaS product or AI solution in INR or USD.",
+    title: "Website & App Cost Calculator India",
+    description: "Estimate website and mobile app development costs in INR or USD. Compare add-ons and delivery times for websites, SaaS platforms and AI projects.",
   });
 }
 

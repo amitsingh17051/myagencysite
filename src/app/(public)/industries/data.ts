@@ -4,6 +4,8 @@ export const industries = [
   {
     slug:"pharmacy", name:"Pharmacy", icon:Pill,
     title:"Online pharmacy and wellness storefront",
+    searchTitle:"Pharmacy Website Design & Product Catalogues",
+    searchDescription:"Preview a pharmacy website with searchable products, store colours and a sample basket. Compare catalogue features and request a quote for your shop.",
     lead:"Show customers what’s on your shelves. Let them browse everyday essentials, save favourites and prepare a basket for pickup.",
     starter:"A searchable catalogue, product categories, favourites and a demo basket in your store colours.",
     steps:[
@@ -17,6 +19,8 @@ export const industries = [
   {
     slug:"healthcare", name:"Hospitals & clinics", icon:Stethoscope,
     title:"ClearMed hospital website and appointment booking",
+    searchTitle:"Hospital & Clinic Website Development",
+    searchDescription:"Explore hospital and clinic websites with doctor profiles, visiting hours and directions. Try the appointment demo and compare custom booking options.",
     lead:"Patients call to ask about timings while your reception team is checking people in. Give visitors a way to find the right doctor and request a visit online.",
     starter:"Doctor profiles, clinic hours, directions and a callback form for general enquiries.",
     steps:[
@@ -30,6 +34,8 @@ export const industries = [
   {
     slug:"real-estate", name:"Real estate", icon:Building2,
     title:"Property listings and lead management",
+    searchTitle:"Real Estate Website Design & Property Listings",
+    searchDescription:"Preview a real estate website with property galleries, a map and site visit enquiries. See what a starter site includes and price a custom listings portal.",
     lead:"A buyer asks about a listing that sold last week. Give agents one place to update availability and follow up on each property enquiry.",
     starter:"Featured properties, neighbourhood guides, a project gallery and a site visit enquiry form.",
     steps:[
@@ -43,6 +49,8 @@ export const industries = [
   {
     slug:"education", name:"Education", icon:GraduationCap,
     title:"Course websites and student portals",
+    searchTitle:"School & Coaching Institute Website Design",
+    searchDescription:"Compare education website designs for schools and coaching centres. Show courses, fees and faculty, collect enquiries and try a student portal demo.",
     lead:"When lessons, homework and schedules live in different chat groups, students miss updates. Give each batch a single place to check what comes next.",
     starter:"Course descriptions, faculty profiles, batch timings, fees and a demo class enquiry form.",
     steps:[
@@ -56,6 +64,8 @@ export const industries = [
   {
     slug:"restaurants", name:"Restaurants", icon:Utensils,
     title:"Digital menus and direct ordering",
+    searchTitle:"Restaurant Website Design & Digital Menus",
+    searchDescription:"Preview restaurant websites with mobile menus, timings, maps and table enquiries. Compare a starter site with custom online ordering.",
     lead:"Phone orders are easy to mishear during a busy shift. Let guests choose dishes and extras while your kitchen sees one clear order queue.",
     starter:"A mobile menu, opening hours, directions, photos and a table reservation enquiry form.",
     steps:[
@@ -69,6 +79,8 @@ export const industries = [
   {
     slug:"e-commerce", name:"E-commerce", icon:ShoppingBag,
     title:"Online stores and order management",
+    searchTitle:"E-commerce Website Development in India",
+    searchDescription:"Explore online store designs for your products. Compare a starter catalogue with a custom store that handles checkout, stock and order management.",
     lead:"Taking orders over chat means checking sizes, stock and payments by hand. Connect the storefront to the work your team does after checkout.",
     starter:"A featured collection, product highlights, delivery information and a product enquiry form.",
     steps:[
@@ -82,6 +94,8 @@ export const industries = [
   {
     slug:"logistics", name:"Logistics", icon:Truck,
     title:"Shipment tracking and dispatch tools",
+    searchTitle:"Logistics Website Design & Shipment Tracking",
+    searchDescription:"Show transport routes, vehicle options and freight quote forms on your website. Explore custom shipment tracking and dispatch tools for logistics teams.",
     lead:"Every status call takes a dispatcher away from planning the next pickup. Let customers follow a shipment while drivers update milestones from the road.",
     starter:"Service areas, vehicle options, contact details and a freight quote request form.",
     steps:[

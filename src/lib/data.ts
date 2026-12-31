@@ -10,7 +10,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   heroBadge: "Web & Mobile Agency · Built for Production",
   heroHeadline: "Web & mobile systems built to launch, rank, and stay secure.",
   heroSubcopy:
-    "From initial architecture to AWS deployment, security hardening, and technical SEO — we ship resilient software end to end.",
+    "We design websites for small businesses in Delhi and build custom web and mobile apps. Starter websites include up to five pages and start at ₹5,000. Hosting and domains are extra.",
   aboutSummary:
     "Every build leaves our studio Dockerized, security-audited, Core-Web-Vitals tuned, and ready for real traffic.",
   email: "amitsingh@metrotechseva.com",
@@ -25,23 +25,54 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   cafeHoursClose: "22:00",
   cafeHoursLabel: "Mon – Sun · 9:00 AM – 10:00 PM",
   cafeStatusOverride: "AUTO",
-  cafeSpecs: ["300 Mbps Fiber", "144Hz Gaming Rigs", "Color Printing", "Online Forms", "Snacks & Drinks"],
+  cafeSpecs: [
+    "300 Mbps Fiber",
+    "144Hz Gaming Rigs",
+    "Color Printing",
+    "Online Forms",
+    "Snacks & Drinks",
+  ],
   githubUrl: "https://github.com/amitsingh17051/myagencysite",
   linkedinUrl: "",
   instagramUrl: "",
   twitterUrl: "",
-  seoTitle: "MetroTechSeva — Web & Mobile Development Agency & Cyber Cafe",
+  seoTitle: "Website & Mobile App Development in Delhi | Metro Tech Seva",
   seoDescription:
-    "End-to-end web and mobile app development from build to AWS production, security hardening, and technical SEO. Plus neighborhood cyber cafe services.",
-  seoKeywords: "web development agency, mobile app development, AWS deployment, Docker, security, SEO, cyber cafe",
+    "Get a business website in Delhi from ₹5,000 for up to five pages. Preview designs, estimate costs or request a custom web or mobile app. Hosting is extra.",
+  seoKeywords: "website design Delhi, web application development, mobile app development, AWS deployment, technical SEO",
   ogImageUrl: "",
   updatedAt: new Date(),
+};
+
+// Keep existing installations in sync with new defaults without writing to the
+// database. Any value an editor has customised takes precedence.
+const legacyDefaults = {
+  seoTitle: [
+    "MetroTechSeva — Web & Mobile Development Agency & Cyber Cafe",
+    "Northstar Studio — Web & Mobile Development Agency & Cyber Cafe",
+  ],
+  seoDescription: [
+    "End-to-end web and mobile app development from build to AWS production, security hardening, and technical SEO. Plus neighborhood cyber cafe services.",
+    "Full-stack web and mobile app development from idea to AWS production, security hardening, and technical SEO. Plus high-speed cyber cafe, gaming, printing, and snacks.",
+  ],
+  heroSubcopy: [
+    "From initial architecture to AWS deployment, security hardening, and technical SEO — we ship resilient software end to end.",
+    "From initial product architecture to AWS deployment, security hardening, and technical SEO — we ship resilient software end to end. Alongside the studio, our neighborhood cyber cafe keeps students, gamers, and creators connected.",
+  ],
+  seoKeywords: [
+    "web development agency, mobile app development, AWS deployment, Docker, security, SEO, cyber cafe",
+    "web development agency, mobile app development, AWS Lightsail Docker, security hardening, technical SEO, Next.js agency, cyber cafe",
+  ],
 };
 
 export const getSiteSettings = cache(async (): Promise<SiteSettings> => {
   try {
     const settings = await prisma.siteSettings.findUnique({ where: { id: 1 } });
-    return settings ?? DEFAULT_SETTINGS;
+    if (!settings) return DEFAULT_SETTINGS;
+    for (const key of Object.keys(legacyDefaults) as Array<keyof typeof legacyDefaults>) {
+      if (legacyDefaults[key].includes(settings[key])) settings[key] = DEFAULT_SETTINGS[key];
+    }
+    return settings;
   } catch {
     return DEFAULT_SETTINGS;
   }

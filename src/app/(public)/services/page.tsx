@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 
 export function generateMetadata() {
   return pageMetadata("/services", {
-    title: "Services, Industries & Work",
+    title: "Web, Mobile & Cloud Development Services",
     description: "Explore our web and mobile development, AWS, security and SEO services, seven industry solutions and published project case studies.",
   });
 }
@@ -27,7 +27,7 @@ export default async function ServicesPage() {
     <div className="mx-auto max-w-6xl px-5 py-12 sm:px-6 sm:py-16">
       <p className="text-xs font-semibold uppercase tracking-[.18em] text-gold">Metro Tech Seva / Agency</p>
       <h1 className="font-display mt-4 text-5xl leading-tight sm:text-7xl">
-        Services, industries <em className="text-gold-soft">&amp; work.</em>
+        Web, mobile <em className="text-gold-soft">&amp; cloud services</em>
       </h1>
       <nav aria-label="On this page" className="sticky top-[73px] z-20 mt-7 flex gap-1 border-y border-white/10 bg-obsidian/95 py-3 text-sm backdrop-blur-lg sm:top-[69px]">
         {["Services", "Industries", "Work"].map(label => (

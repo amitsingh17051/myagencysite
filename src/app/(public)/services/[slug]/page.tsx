@@ -15,9 +15,35 @@ const findService = cache(async (slug:string) => {
   return { service, others: services.filter(s => s.slug !== slug) };
 });
 
+const searchCopy: Record<string, { title: string; description: string }> = {
+  "web-application-development": {
+    title: "Custom Web Application Development",
+    description: "Build a customer portal, booking system or business dashboard with Next.js and TypeScript. Explore features and estimate the cost of your web application.",
+  },
+  "mobile-app-development": {
+    title: "Android & iOS App Development",
+    description: "Plan a cross-platform app for Android and iOS. Discuss offline access, notifications and app store releases, then estimate your mobile development budget.",
+  },
+  "production-aws-deployment": {
+    title: "AWS Deployment & Docker Services",
+    description: "Plan an AWS deployment or migration with Docker, automated releases and rollback options. Discuss your current setup, expected traffic and downtime.",
+  },
+  "security-hardening": {
+    title: "Web Application Security & Server Hardening",
+    description: "Request a review of your website, access controls and server configuration. Prioritise security fixes and plan how to verify them after deployment.",
+  },
+  "technical-seo": {
+    title: "Technical SEO Audits & Implementation",
+    description: "Find crawl issues, duplicate URLs and slow pages. Get a technical SEO audit and help implementing fixes for metadata, sitemaps and structured data.",
+  },
+};
+
 export async function generateMetadata({params}:Props) {
   const {service} = await findService((await params).slug);
-  return pageMetadata(`/services/${service.slug}`, {title:service.title,description:service.shortDesc});
+  const metadata = Object.hasOwn(searchCopy, service.slug)
+    ? searchCopy[service.slug]
+    : { title: service.title, description: service.shortDesc };
+  return pageMetadata(`/services/${service.slug}`, metadata);
 }
 
 const briefs: Record<string,string> = {
@@ -48,6 +74,8 @@ export default async function Service({params}:Props) {
       </aside>
     </div>
     <nav aria-label="More services" className="flex flex-wrap gap-5 border-t border-white/10 pt-7 text-sm text-gold">
+      <Link href="/cost-calculator">Estimate project costs →</Link>
+      <Link href="/services#work">View project case studies →</Link>
       <Link href="/process">How we work →</Link>
       {others.map(s=><Link key={s.id} href={`/services/${s.slug}`}>{s.title} →</Link>)}
     </nav>

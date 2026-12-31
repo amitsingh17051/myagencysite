@@ -5,7 +5,7 @@ export const dynamic = "force-dynamic";
 import { getSiteSettings } from "@/lib/data";
 
 export function generateMetadata() {
-  return pageMetadata("/about", { title: "About", description: "Meet the people and the local cyber cafe behind our web, mobile and cloud services." });
+  return pageMetadata("/about", { title: "About Our Software Agency in Delhi", description: "Meet the team behind Metro Tech Seva in Delhi and learn how we build websites, mobile apps and cloud infrastructure for businesses." });
 }
 
 export default async function About() {

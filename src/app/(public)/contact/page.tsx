@@ -10,8 +10,8 @@ export const dynamic = "force-dynamic";
 
 export function generateMetadata() {
   return pageMetadata("/contact", {
-    title: "Contact",
-    description: "Start a web or mobile project, request a security/SEO audit, or reach our cyber cafe.",
+    title: "Request a Website or App Development Quote",
+    description: "Contact our Delhi team for a website quote, mobile app estimate, AWS deployment or technical SEO audit. Share your project goals and timeline.",
   });
 }
 

@@ -4,7 +4,7 @@ import { AgencyIntro, NextStep } from "@/components/public/AgencyIntro";
 export const dynamic = "force-dynamic";
 
 export function generateMetadata() {
-  return pageMetadata("/process", {title:"Our process", description:"What to prepare, review and expect from the first conversation through launch."});
+  return pageMetadata("/process", {title:"Our Website & App Development Process", description:"See how we scope, design, build and launch websites and apps. Find out what to prepare and when you can review each stage."});
 }
 import {stages} from "./stages";
 

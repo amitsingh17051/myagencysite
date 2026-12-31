@@ -15,7 +15,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSiteSettings();
   return pageMetadata("/cyber-cafe", {
-    title: `${settings.cafeName} — Menu, Gaming & Printing Rates`,
+    title: `Cyber Cafe in ${settings.city} | Printing & Gaming Rates`,
     description: settings.cafeTagline,
   });
 }
