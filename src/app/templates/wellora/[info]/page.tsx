@@ -1,5 +1,5 @@
 import Link from "next/link";
-import photos from "@/app/(public)/industries/pharmacy-assets.json";
+import photos from "@/app/(public)/industries/pharmacy-assets";
 import Image from "next/image";
 import {notFound} from "next/navigation";
 

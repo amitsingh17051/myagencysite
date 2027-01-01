@@ -1,14 +1,14 @@
 "use client";
 
-import photo0 from "@/app/templates/eduquest/images/about-1.jpg";
-import photo1 from "@/app/templates/eduquest/images/about-2.jpg";
-import photo6 from "@/app/templates/eduquest/images/hero-students.jpg";
-import photo7 from "@/app/templates/eduquest/images/inst-1.jpg";
-import photo8 from "@/app/templates/eduquest/images/inst-2.jpg";
-import photo9 from "@/app/templates/eduquest/images/inst-3.jpg";
-import photo10 from "@/app/templates/eduquest/images/inst-4.jpg";
-import photo12 from "@/app/templates/eduquest/images/register-bg.jpg";
-import photo14 from "@/app/templates/eduquest/images/video-banner.jpg";
+import photo0 from "@/app/templates/eduquest/images/about-1.webp";
+import photo1 from "@/app/templates/eduquest/images/about-2.webp";
+import photo6 from "@/app/templates/eduquest/images/hero-students.webp";
+import photo7 from "@/app/templates/eduquest/images/inst-1.webp";
+import photo8 from "@/app/templates/eduquest/images/inst-2.webp";
+import photo9 from "@/app/templates/eduquest/images/inst-3.webp";
+import photo10 from "@/app/templates/eduquest/images/inst-4.webp";
+import photo12 from "@/app/templates/eduquest/images/register-bg.webp";
+import photo14 from "@/app/templates/eduquest/images/video-banner.webp";
 import React, { useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";

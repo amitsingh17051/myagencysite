@@ -1,6 +1,6 @@
 "use client";
 
-import photo14 from "@/app/templates/eduquest/images/video-banner.jpg";
+import photo14 from "@/app/templates/eduquest/images/video-banner.webp";
 import React from "react";
 import Link from "next/link";
 import { ArrowRight, Award, BadgeCheck, BookOpen, Globe, Users } from "lucide-react";

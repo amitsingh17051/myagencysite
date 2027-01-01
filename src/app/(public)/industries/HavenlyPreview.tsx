@@ -28,6 +28,6 @@ export function HavenlyPreview({mobile}:{mobile:boolean}){
       })}
       <a className="ml-auto flex items-center gap-2 text-sm text-gold-soft" href={"/templates/havenly?palette="+theme} target="_blank" rel="noopener">Open full site <ExternalLink size={16}/></a>
     </div>
-    <iframe ref={frame} src="/templates/havenly" title="Havenly real estate preview" className={"mx-auto block h-[800px] w-full rounded-2xl bg-white "+(mobile?"max-w-[390px]":"")}/>
+    <iframe loading="lazy" ref={frame} src="/templates/havenly" title="Havenly real estate preview" className={"mx-auto block h-[800px] w-full rounded-2xl bg-white "+(mobile?"max-w-[390px]":"")}/>
   </>;
 }

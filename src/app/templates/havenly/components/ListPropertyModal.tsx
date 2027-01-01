@@ -1,7 +1,7 @@
 "use client";
 
-import photo5 from "../images/prop-5.jpg";
-import photo6 from "../images/prop-6.jpg";
+import photo5 from "../images/prop-5.webp";
+import photo6 from "../images/prop-6.webp";
 import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";

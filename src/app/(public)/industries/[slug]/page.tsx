@@ -1,6 +1,6 @@
 import { pageMetadata } from "@/lib/pageMetadata";
 import { PharmacyGallery } from "../PharmacyGallery";
-import photos from "../photography.json";
+import photos from "../photography";
 import { TemplateGallery } from "../TemplateGallery";
 import Link from "next/link";
 import {notFound} from "next/navigation";

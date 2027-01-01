@@ -23,6 +23,6 @@ export function HospitalPreview({mobile}:{mobile:boolean}){
     </button>)}
    <a href={"/templates/clearmed?palette="+theme} target="_blank" rel="noopener" className="ml-auto flex items-center gap-2 text-sm text-gold-soft">Open hospital site <ExternalLink size={16}/></a>
   </div>
-  <iframe title="ClearMed hospital preview" src="/templates/clearmed" ref={frame} className={"mx-auto block h-[800px] w-full rounded-2xl bg-white "+(mobile?"max-w-[390px]":"")}/>
+  <iframe loading="lazy" title="ClearMed hospital preview" src="/templates/clearmed" ref={frame} className={"mx-auto block h-[800px] w-full rounded-2xl bg-white "+(mobile?"max-w-[390px]":"")}/>
  </>;
 }

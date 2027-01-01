@@ -2,10 +2,12 @@
 
 import { useState } from "react";
 import { Monitor, Smartphone } from "lucide-react";
-import { EducationPreview } from "./EducationPreview";
-import { HospitalPreview } from "./HospitalPreview";
-import { HavenlyPreview } from "./HavenlyPreview";
+import dynamic from "next/dynamic";
 import { designs, renderSite } from "./templates";
+
+const EducationPreview = dynamic(() => import("./EducationPreview").then(m => m.EducationPreview));
+const HospitalPreview = dynamic(() => import("./HospitalPreview").then(m => m.HospitalPreview));
+const HavenlyPreview = dynamic(() => import("./HavenlyPreview").then(m => m.HavenlyPreview));
 
 export function TemplateGallery({slug, name, photos}:{slug:string; name:string; photos:string[]}) {
   const options = designs.filter(d => d[0] === slug);
@@ -16,7 +18,7 @@ export function TemplateGallery({slug, name, photos}:{slug:string; name:string; 
   const [mobile, resize] = useState(false);
   const design = options[selected];
   if (!design) return null;
-  const html = renderSite(design, photos[selected]);
+
   return <section id="templates" className="mt-14 scroll-mt-28 border-t border-white/10 pt-10">
     <p className="text-xs uppercase tracking-widest text-gold">Live previews</p>
     <h2 className="font-display mt-3 text-4xl sm:text-5xl">{name} website templates</h2>
@@ -36,7 +38,7 @@ export function TemplateGallery({slug, name, photos}:{slug:string; name:string; 
     </div>
     {interactive?(education?<EducationPreview mobile={mobile}/>:hospital?<HospitalPreview mobile={mobile}/>:<HavenlyPreview mobile={mobile}/>):(
     <div className="rounded-2xl border border-white/10 bg-white/5 p-1 sm:p-3">
-      <iframe key={design[1]} title={design[1]+" website preview"} sandbox="allow-scripts" srcDoc={html}
+      <iframe loading="lazy" key={design[1]} title={design[1]+" website preview"} sandbox="allow-scripts" srcDoc={renderSite(design, photos[selected])}
         className={"mx-auto block h-[680px] w-full rounded-xl bg-white "+(mobile?"max-w-[390px]":"")} />
     </div>
     )}

@@ -1,7 +1,7 @@
 "use client";
 
-import photo4 from "@/app/templates/clearmed/images/hero-telehealth.jpg";
-import photo5 from "@/app/templates/clearmed/images/hospital-care.jpg";
+import photo4 from "@/app/templates/clearmed/images/hero-telehealth.webp";
+import photo5 from "@/app/templates/clearmed/images/hospital-care.webp";
 import React, { useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";

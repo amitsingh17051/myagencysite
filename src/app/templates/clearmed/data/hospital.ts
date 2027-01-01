@@ -1,7 +1,7 @@
-import photo0 from "@/app/templates/clearmed/images/doctor-cardiology.jpg";
-import photo1 from "@/app/templates/clearmed/images/doctor-neurology.jpg";
-import photo2 from "@/app/templates/clearmed/images/doctor-orthopedics.jpg";
-import photo3 from "@/app/templates/clearmed/images/doctor-pediatrics.jpg";
+import photo0 from "@/app/templates/clearmed/images/doctor-cardiology.webp";
+import photo1 from "@/app/templates/clearmed/images/doctor-neurology.webp";
+import photo2 from "@/app/templates/clearmed/images/doctor-orthopedics.webp";
+import photo3 from "@/app/templates/clearmed/images/doctor-pediatrics.webp";
 export type ToneVariant =
   | "rose"
   | "blue"

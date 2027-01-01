@@ -1,4 +1,4 @@
-import photos from "@/app/(public)/industries/pharmacy-assets.json";
+import photos from "@/app/(public)/industries/pharmacy-assets";
 import Image from "next/image";
 import Link from "next/link";
 import {Catalogue,Categories} from "@/app/templates/wellora/components/Catalogue";

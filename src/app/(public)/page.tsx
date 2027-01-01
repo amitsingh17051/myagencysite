@@ -7,7 +7,7 @@ import {getServicesByScope,getPublishedProjects,getFeaturedTestimonials,getSiteS
 import {ProjectCard} from "@/components/public/ProjectCard";
 import {Showcase} from "@/components/public/Showcase";
 import {ContactForm} from "@/components/public/ContactForm";
-import photos from "./industries/photography.json";
+import photos from "./industries/photography";
 import {industries} from "./industries/data";
 import {designs} from "./industries/templates";
 

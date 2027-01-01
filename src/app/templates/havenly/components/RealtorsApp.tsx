@@ -1,7 +1,7 @@
 "use client";
 
-import photo1 from "../images/prop-1.jpg";
-import photo2 from "../images/prop-2.jpg";
+import photo1 from "../images/prop-1.webp";
+import photo2 from "../images/prop-2.webp";
 import React, { useEffect, useMemo, useState } from "react";
 import dynamic from "next/dynamic";
 import { AnimatePresence, motion } from "framer-motion";

@@ -1,6 +1,6 @@
 "use client";
 
-import photo14 from "@/app/templates/eduquest/images/video-banner.jpg";
+import photo14 from "@/app/templates/eduquest/images/video-banner.webp";
 import React, { useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {

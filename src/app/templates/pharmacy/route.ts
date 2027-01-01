@@ -7,7 +7,7 @@ export function GET(request: Request) {
   const theme = Object.hasOwn(palettes,key) ? key as Palette : "evergreen";
   const headers = new Headers({
     "Content-Type":"text/html; charset=utf-8",
-    "Content-Security-Policy":"default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; frame-ancestors 'self'; base-uri 'none'; form-action 'none'",
+    "Content-Security-Policy":"default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; frame-ancestors 'self'; base-uri 'none'; form-action 'none'",
     "X-Robots-Tag":"noindex",
   });
   return new Response(pharmacy(theme), {headers});

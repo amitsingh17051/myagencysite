@@ -1,9 +1,9 @@
-import photo1 from "../images/prop-1.jpg";
-import photo2 from "../images/prop-2.jpg";
-import photo3 from "../images/prop-3.jpg";
-import photo4 from "../images/prop-4.jpg";
-import photo5 from "../images/prop-5.jpg";
-import photo6 from "../images/prop-6.jpg";
+import photo1 from "../images/prop-1.webp";
+import photo2 from "../images/prop-2.webp";
+import photo3 from "../images/prop-3.webp";
+import photo4 from "../images/prop-4.webp";
+import photo5 from "../images/prop-5.webp";
+import photo6 from "../images/prop-6.webp";
 export type ListingMode = "rent" | "sale";
 export type PropertyType = "Apartment" | "House" | "Townhouse" | "Loft" | "Villa";
 

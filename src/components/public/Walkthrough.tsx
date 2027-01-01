@@ -40,7 +40,7 @@ export function Walkthrough({photo}:{photo:string}){
         </div>
         <div className="flow-window">
           <div className="flow-bar"><span>● ● ●</span>{["Courtyard Homes","Enquiries","Visit confirmed"][step]}<span>✦</span></div>
-          {step===0?<><img src={photo} alt="Example courtyard villa"/><b>Parkside Villa</b>
+          {step===0?<><img decoding="async" src={photo} alt="Example courtyard villa"/><b>Parkside Villa</b>
           <div className="flow-line"><CalendarDays/> Saturday, 11 am</div>
           <span className="flow-action">Request viewing <ArrowRight size={16}/></span></>:
           step===1?<><div className="flow-line"><Inbox/> New enquiry</div><b>Parkside Villa</b>

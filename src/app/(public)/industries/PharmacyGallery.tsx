@@ -37,7 +37,7 @@ export function PharmacyGallery() {
       <div className="hidden gap-2 md:flex">{[false,true].map(m=><button key={String(m)} aria-pressed={m===mobile} className="flex items-center gap-2 rounded-lg p-2 text-sm aria-pressed:bg-white/10" onClick={()=>setMobile(m)}>{m?<Smartphone size={16}/>:<Monitor size={16}/>}{m?"Mobile":"Desktop"}</button>)}</div>
       <a href={url} target="_blank" rel="noopener" className="flex items-center gap-2 text-sm"><ExternalLink size={16}/>Open full site</a>
     </div>
-    <iframe title="Pharmacy store preview" ref={frame} src="/templates/wellora" onLoad={()=>apply(theme)} className={"mx-auto block h-[780px] w-full rounded-2xl bg-white "+(mobile?"max-w-[390px]":"")}/>
+    <iframe loading="lazy" title="Pharmacy store preview" ref={frame} src="/templates/wellora" onLoad={()=>apply(theme)} className={"mx-auto block h-[780px] w-full rounded-2xl bg-white "+(mobile?"max-w-[390px]":"")}/>
     <p className="mt-4 text-sm text-muted">Sample products and prices. The basket is a demo. No payments, prescriptions or customer details are collected.</p>
   </section>;
 }

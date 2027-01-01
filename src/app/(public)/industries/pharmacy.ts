@@ -1,5 +1,5 @@
 import { palettes, type Palette } from "./pharmacy-palettes";
-import photos from "./pharmacy-assets.json";
+import photos from "./pharmacy-assets";
 
 import { products, categories } from "@/app/templates/wellora/data/pharmacy";
 
@@ -206,7 +206,7 @@ const categories=${JSON.stringify(categories)};
 const products=${JSON.stringify(products)};
 $('.cats').innerHTML=categories.map((name,i)=>{
  const index=products.findIndex(item=>item[1]===i);
- return '<button data-filter="'+name+'"><img src="'+images[index]+'" alt="">'+name+'</button>';
+ return '<button data-filter="'+name+'"><img loading="lazy" decoding="async" src="'+images[index]+'" alt="">'+name+'</button>';
 }).join('');
 $('.steps').innerHTML=[
  ['Choose your items','Browse the range and save favourites for later.'],
@@ -221,7 +221,7 @@ function render(){
  const label=categories[category];
  const visible=filter==='All'||filter===label||(filter==='Under ₹500'&&price<500)||(filter==='Best sellers'&&[1,2,5,7].includes(i))||(filter==='New arrivals'&&[0,3,6].includes(i))||(filter==='Favourites'&&likes.has(i));
  if(!visible||!(name+' '+label+' '+size).toLowerCase().includes(query.toLowerCase()))return;
- html+='<article class="item"><div class="product"><img src="'+images[i]+'" alt=""></div>'+
+ html+='<article class="item"><div class="product"><img loading="lazy" decoding="async" src="'+images[i]+'" alt=""></div>'+
  ([0,3,6].includes(i)?'<span class="badge">New</span>':'')+
  '<button class="fav" data-like="'+i+'" aria-pressed="'+likes.has(i)+'" aria-label="Favourite '+name+'"><svg><use href="#heart"/></svg></button>'+
  '<strong>₹'+price+'</strong><h3>'+name+'</h3><small>'+size+'</small><button class="add" data-add="'+i+'">Add to basket +</button></article>';
