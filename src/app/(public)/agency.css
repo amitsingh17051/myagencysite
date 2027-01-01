@@ -182,3 +182,14 @@
 .flow-window img{height:105px}.brand-lockup{width:184px}.connect-list p{gap:6px}
 }
 @media(prefers-reduced-motion:reduce){.flow-pointer{display:none}}
+
+/* Reserve space while the browser skips layout for distant homepage sections. */
+.mts-home-intro ~ :is(.mts-wrap, .mts-white, .connect-band):not(#start) {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 480px;
+}
+@media (max-width: 760px) {
+  .mts-home-intro ~ :is(.mts-wrap, .mts-white, .connect-band):not(#start) {
+    contain-intrinsic-block-size: auto 690px;
+  }
+}

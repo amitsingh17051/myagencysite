@@ -2,6 +2,12 @@ import assert from "node:assert/strict";
 import {readdir} from "node:fs/promises";
 
 const server = "http://127.0.0.1:" + (process.env.PORT || "3265");
+const icon = await fetch(server + "/favicon.ico");
+assert.equal(icon.status, 200);
+const bytes = Buffer.from(await icon.arrayBuffer());
+assert.equal(bytes.readUInt16LE(2), 1, "Expected an ICO file");
+assert.ok(bytes.readUInt16LE(4) > 0, "Expected at least one icon size");
+
 const routes = [
   "/", "/industries/real-estate", "/industries/restaurants",
   "/industries/pharmacy", "/industries/healthcare", "/industries/education",
@@ -15,6 +21,9 @@ for (const route of routes) {
   assert.ok(!/data:image\/[^;]+;base64,[a-zA-Z0-9+/]{2048}/.test(html), route);
   if (route === "/") {
     assert.ok(html.includes("/_next/static/media/metro-tech-seva-640."));
+    assert.ok(html.includes("mts-home-intro"));
+    assert.ok(html.includes('id="start"'));
+    assert.match(html, /rel="icon"[^>]*favicon[.]ico/);
     assert.ok(Buffer.byteLength(html) < 300000, "Homepage exceeds HTML budget");
   }
   if (route.startsWith("/industries/")) {

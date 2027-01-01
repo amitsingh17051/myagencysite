@@ -27,7 +27,7 @@ export default async function HomePage(){
       image:photos[slug as keyof typeof photos][0],href:"/industries/"+slug+"#templates"};
   });
   return <>
-    <div className="mts-wrap">
+    <div className="mts-wrap mts-home-intro">
       <section className="mts-hero">
         <div><p className="mts-label">{settings.heroBadge===DEFAULT_SETTINGS.heroBadge ? "Software development agency · New Delhi" : settings.heroBadge}</p>
           <h1>{settings.heroHeadline===DEFAULT_SETTINGS.heroHeadline ? <>We build websites<br/><em>and custom apps.</em></> : settings.heroHeadline}</h1>

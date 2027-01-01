@@ -3,6 +3,11 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
 
+// A single SVG path keeps the decorative curves out of the carousel update loop.
+const waves = Array.from({ length: 95 }, (_, n) =>
+  `M-20 ${30+n*4} C210 ${750-n*8} 720 ${-340+n*13} 1220 ${350-n*3}`
+).join(" ");
+
 export function Showcase({slides}:{slides:{brand:string;title:string;sector:string;image:string;href:string}[]}){
   const [index,select]=useState(0);
   const [playing,play]=useState(false);
@@ -24,7 +29,7 @@ export function Showcase({slides}:{slides:{brand:string;title:string;sector:stri
   return <section ref={reel} className="mts-reel" aria-label="Website design examples">
     <div className="mts-stage">
       <svg className="mts-waves" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true">
-        {Array.from({length:95},(_,n)=><path key={n} d={"M-20 "+(30+n*4)+" C210 "+(750-n*8)+" 720 "+(-340+n*13)+" 1220 "+(350-n*3)} fill="none" stroke="#2061fe" strokeWidth=".9" opacity=".32"/>)}
+        <path d={waves} fill="none" stroke="#2061fe" strokeWidth=".9" opacity=".32"/>
       </svg>
       <Link href={item.href} key={item.brand} className="mts-screen" aria-label={"Preview "+item.brand}>
         <div className="mts-browser"><span>● ● ●</span><b>{item.brand}</b><span>↗</span></div>
