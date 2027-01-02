@@ -1,0 +1,37 @@
+{
+  "b2b": {
+    "name": "BulkGrid",
+    "colors": [
+      "#0F2744",
+      "#1D63DC"
+    ]
+  },
+  "sweets": {
+    "name": "Kesar Mahal",
+    "colors": [
+      "#6B1222",
+      "#DF7F12"
+    ]
+  },
+  "e-commerce": {
+    "name": "e-shop.",
+    "colors": [
+      "#111114",
+      "#F06449"
+    ]
+  },
+  "travel": {
+    "name": "Nomira",
+    "colors": [
+      "#0F0F12",
+      "#0B2C32"
+    ]
+  },
+  "furniture": {
+    "name": "Furniture Studio",
+    "colors": [
+      "#48321E",
+      "#274C38"
+    ]
+  }
+}

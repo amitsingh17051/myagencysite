@@ -1,6 +1,50 @@
-import {Pill,Stethoscope,Building2,GraduationCap,Utensils,ShoppingBag,Truck} from "lucide-react";
+import {Pill,Stethoscope,Building2,GraduationCap,Utensils,ShoppingBag,Truck,Boxes,CakeSlice,Plane,Sofa} from "lucide-react";
 
 export const industries = [
+  {
+    slug:"b2b", name:"B2B wholesale", icon:Boxes,
+    title:"Wholesale catalogues, trade accounts and bulk orders",
+    searchTitle:"B2B Wholesale Website & Ordering Portal Development",
+    searchDescription:"Explore BulkGrid, a wholesale catalogue with quick ordering, quote requests and trade accounts. Plan a portal for your distributors and retailers.",
+    lead:"Let regular buyers find products by SKU, enter quantities and send a quote request without exchanging spreadsheets.",
+    starter:"Product groups, featured stock, wholesale terms and a trade enquiry form.",
+    steps:[["Find stock","Search the catalogue and compare pack sizes."],["Request a quote","Collect the quantities and delivery details in one enquiry."],["Confirm the order","Let buyers review agreed prices before they reorder."]],
+    question:"Can different buyers see different prices?",
+    answer:"A custom portal can apply your price lists after a buyer signs in. The preview uses sample accounts and prices."
+  },
+  {
+    slug:"sweets", name:"Sweet shops", icon:CakeSlice,
+    title:"Mithai menus, festive gifts and outlet enquiries",
+    searchTitle:"Sweet Shop Website Design for Mithai & Gifting",
+    searchDescription:"Explore Kesar Mahal, a sweet shop website with a mithai catalogue, restaurant menu, festive gifting and store locations. Try different colour combinations.",
+    lead:"Help customers compare sweets, find a nearby outlet or plan gift boxes for a wedding or festival.",
+    starter:"A photo menu, gift collections, opening hours, outlet directions and a bulk enquiry form.",
+    steps:[["Choose sweets","Browse mithai and namkeen by category."],["Build a gift order","Specify quantities, packaging and the event date."],["Plan collection","Confirm the outlet and pickup window with the customer."]],
+    question:"Can I take corporate gifting enquiries?",
+    answer:"Yes. Collect the quantity, budget and delivery date first, then send a personalised quotation."
+  },
+  {
+    slug:"travel", name:"Travel agencies", icon:Plane,
+    title:"Destination guides, itineraries and trip enquiries",
+    searchTitle:"Travel Agency Website Design & Tour Packages",
+    searchDescription:"Preview Nomira, a travel agency website for destinations, itineraries, deals and trip enquiries. Explore the layouts on desktop and mobile.",
+    lead:"Give travellers a way to compare destinations, save trips and discuss a departure date with your team.",
+    starter:"Featured destinations, tour highlights, package inclusions and an enquiry form.",
+    steps:[["Discover a trip","Compare destinations and travel experiences."],["Choose dates","Gather travel dates and group size."],["Confirm availability","Send an itinerary and quote after checking suppliers."]],
+    question:"Are live flight and hotel prices included?",
+    answer:"The preview uses sample trips. Live availability and prices need a separate integration with your booking provider."
+  },
+  {
+    slug:"furniture", name:"Furniture stores", icon:Sofa,
+    title:"Furniture collections, room galleries and product enquiries",
+    searchTitle:"Furniture Website Design & Online Store Development",
+    searchDescription:"Try a furniture store preview with curated collections, a room gallery, sale items and a shopping basket. Compare colours and plan your showroom website.",
+    lead:"Let shoppers explore a room, shortlist pieces and check finishes or delivery options with your showroom.",
+    starter:"Collection pages, a showroom gallery, featured furniture and a product enquiry form.",
+    steps:[["Browse a collection","Compare pieces by style and room."],["Save favourites","Shortlist products and discuss dimensions or finishes."],["Arrange delivery","Confirm stock, delivery and installation before checkout."]],
+    question:"Can customers request custom sizes?",
+    answer:"Yes. A product enquiry can include size and finish preferences. Automated pricing for custom dimensions is a separate feature."
+  },
   {
     slug:"pharmacy", name:"Pharmacy", icon:Pill,
     title:"Online pharmacy and wellness storefront",

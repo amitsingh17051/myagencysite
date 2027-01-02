@@ -11,6 +11,7 @@ assert.ok(bytes.readUInt16LE(4) > 0, "Expected at least one icon size");
 const routes = [
   "/", "/industries/real-estate", "/industries/restaurants",
   "/industries/pharmacy", "/industries/healthcare", "/industries/education",
+  "/industries/b2b", "/industries/travel", "/industries/sweets", "/industries/furniture",
   "/industries/logistics", "/industries/e-commerce", "/templates/pharmacy",
   "/templates/wellora", "/templates/clearmed", "/templates/havenly", "/templates/eduquest",
 ];
