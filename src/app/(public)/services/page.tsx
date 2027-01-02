@@ -1,3 +1,4 @@
+import { SectionNav } from "./SectionNav";
 import { pageMetadata } from "@/lib/pageMetadata";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
@@ -29,11 +30,7 @@ export default async function ServicesPage() {
       <h1 className="font-display mt-4 text-5xl leading-tight sm:text-7xl">
         Web, mobile <em className="text-gold-soft">&amp; cloud services</em>
       </h1>
-      <nav aria-label="On this page" className="sticky top-[73px] z-20 mt-7 flex gap-1 border-y border-white/10 bg-obsidian/95 py-3 text-sm backdrop-blur-lg sm:top-[69px]">
-        {["Services", "Industries", "Work"].map(label => (
-          <a key={label} href={"#" + label.toLowerCase()} className="rounded-full px-3 py-2 text-gold-soft hover:bg-gold/10 sm:px-5">{label}</a>
-        ))}
-      </nav>
+      <SectionNav />
 
       <section id="services" className="scroll-mt-36 pt-10">
         <h2 className="font-display text-4xl sm:text-5xl">What we do</h2>
